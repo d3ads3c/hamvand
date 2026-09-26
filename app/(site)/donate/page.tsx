@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import DonationForm from "@/components/site/DonationForm";
+import PageIntro from "@/components/site/PageIntro";
+import { campaigns, formatToman, getCampaign, getCampaignProgress } from "@/lib/campaigns";
+
+export const metadata: Metadata = {
+  title: "حمایت و کمک مالی",
+  description: "برای حمایت از برنامه‌ها و کمپین‌های کانون هموند، مبلغ دلخواه خود را انتخاب کنید و با هدف‌های آموزشی و توانمندسازی جوامع همراه شوید.",
+  alternates: { canonical: "/donate" },
+  openGraph: { title: "حمایت از برنامه‌های کانون هموند", description: "مبلغ حمایت خود را برای کمپین‌های هموند انتخاب کنید و در مسیر نیکوکاری همراه شوید." },
+};
+
+type DonatePageProps = { searchParams: Promise<{ campaign?: string }> };
+
+export default async function DonatePage({ searchParams }: DonatePageProps) {
+  const { campaign } = await searchParams;
+  const selectedCampaign = campaign ? getCampaign(campaign) : undefined;
+  const campaignName = selectedCampaign?.title ?? "حمایت عمومی از برنامه‌های هموند";
+  const selectedProgress = selectedCampaign ? getCampaignProgress(selectedCampaign) : undefined;
+  const image = selectedCampaign?.image ?? "/img/charity-donate.png";
+
+  return (
+    <main className="px-5 py-12 sm:px-10 lg:px-20">
+      <PageIntro eyebrow="همراهی شما اثرگذار است" title="حمایت از برنامه‌های هموند" description="با انتخاب مبلغ دلخواه، همراه برنامه‌های آموزشی، حمایتی و پایدار کانون هموند باشید. کمک‌های مردمی زمانی اثرگذارترند که هدف آن‌ها روشن و متناسب با نیاز جامعه باشد." />
+      <div className="mt-12 grid items-start gap-8 lg:grid-cols-2">
+        <div>
+          <div className="relative h-72 overflow-hidden rounded-3xl sm:h-96">
+            <Image src={image} alt={selectedCampaign?.alt ?? "همیاری و پشتیبانی از برنامه‌های نیکوکاری هموند"} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
+          </div>
+          {selectedCampaign && (
+            <section className="mt-6 rounded-3xl bg-white p-6 sm:p-8">
+              <p className="text-sm font-bold text-primary">{selectedCampaign.status}</p>
+              <h2 className="mt-2 text-2xl font-black">{selectedCampaign.title}</h2>
+              <p className="mt-3 leading-7 text-black/70">{selectedCampaign.description}</p>
+              <div className="mt-5 flex justify-between text-sm"><span>پیشرفت نمونه</span><strong>{selectedProgress}٪</strong></div>
+              <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label="پیشرفت نمونه کمپین" aria-valuemin={0} aria-valuemax={100} aria-valuenow={selectedProgress}><div className="h-full rounded-full bg-primary" style={{ width: `${selectedProgress}%` }} /></div>
+              <p className="mt-3 text-sm text-black/60">{formatToman(selectedCampaign.raisedAmount)} از {formatToman(selectedCampaign.targetAmount)} تومان</p>
+              <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-950">این ارقام نمونه نمایشی‌اند و تا اتصال به سامانه مالی، آمار زنده محسوب نمی‌شوند.</p>
+              <Link href={`/campaigns/${selectedCampaign.slug}`} className="mt-5 inline-flex rounded-full bg-primary/10 px-5 py-3 text-sm font-bold text-primary">مشاهده جزئیات و خبرهای کمپین</Link>
+            </section>
+          )}
+          <section className="mt-7 rounded-3xl bg-white p-7 sm:p-8">
+            <h2 className="text-2xl font-black">حمایت شما در چه مسیری قرار می‌گیرد؟</h2>
+            <p className="mt-4 leading-8 text-black/70">می‌توانید یک کمپین مشخص را انتخاب کنید یا از برنامه‌های هموند به‌صورت عمومی پشتیبانی کنید. برای آشنایی با اولویت‌ها و جزئیات هر فعالیت، صفحه برنامه‌ها و کمپین‌ها را ببینید.</p>
+            <div className="mt-6 flex flex-wrap gap-3"><Link href="/campaigns" className="rounded-full bg-primary px-5 py-3 text-sm text-white">دیدن کمپین‌ها</Link><Link href="/programs" className="rounded-full bg-primary/10 px-5 py-3 text-sm font-bold text-primary">آشنایی با برنامه‌ها</Link></div>
+          </section>
+        </div>
+        <DonationForm campaignName={campaignName} />
+      </div>
+      <section className="mt-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><p className="text-sm font-bold text-primary">راه‌های مشارکت</p><h2 className="mt-2 text-2xl font-black">یک برنامه را برای حمایت انتخاب کنید</h2></div>
+          <Link href="/campaigns" className="text-sm font-bold text-primary">دیدن همه کمپین‌ها</Link>
+        </div>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {campaigns.map((item) => <article key={item.slug} className="flex flex-col justify-between rounded-2xl bg-white p-6"><div><h3 className="text-xl font-bold">{item.title}</h3><p className="mt-3 text-sm leading-7 text-black/65">{item.description}</p></div><Link href={`/donate?campaign=${item.slug}`} className="mt-5 w-fit rounded-full bg-primary/10 px-5 py-3 text-sm font-bold text-primary">انتخاب این کمپین</Link></article>)}
+        </div>
+      </section>
+      <section className="mt-12 rounded-3xl border border-primary/15 bg-primary/5 p-7 sm:p-9">
+        <h2 className="text-2xl font-black">پرسش‌های پرتکرار درباره حمایت</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div><h3 className="font-bold">آیا پرداخت آنلاین فعال است؟</h3><p className="mt-2 text-sm leading-7 text-black/70">در حال حاضر درگاه پرداخت به این وب‌سایت متصل نیست. انتخاب مبلغ در این صفحه پرداخت واقعی ایجاد نمی‌کند.</p></div>
+          <div><h3 className="font-bold">چطور یک کمپین مشخص را حمایت کنم؟</h3><p className="mt-2 text-sm leading-7 text-black/70">از صفحه کمپین‌ها، موضوع موردنظر را انتخاب کنید تا مبلغ حمایت برای همان کمپین نمایش داده شود.</p></div>
+          <div><h3 className="font-bold">آیا می‌توانم ناشناس بمانم؟</h3><p className="mt-2 text-sm leading-7 text-black/70">بله، گزینه نمایش ناشناس در فرم حمایت وجود دارد. در حال حاضر اطلاعات فرم به سرور فرستاده یا ذخیره نمی‌شود.</p></div>
+          <div><h3 className="font-bold">آیا حمایت ماهانه فعال است؟</h3><p className="mt-2 text-sm leading-7 text-black/70">امکان انتخاب ماهانه در پیش‌نمایش وجود دارد، اما پرداخت تکرارشونده تا راه‌اندازی زیرساخت امن فعال نیست.</p></div>
+        </div>
+      </section>
+    </main>
+  );
+}

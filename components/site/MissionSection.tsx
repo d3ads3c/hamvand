@@ -39,7 +39,7 @@ export default function MissionSection() {
       </div>
       <div className="w-1/3 h-full space-y-3">
         <div className="h-1/4 bg-white flex items-center justify-between rounded-2xl p-5">
-          <p className="font-black text-3xl">۱۲,۰۰۰+</p>
+          <p className="font-black text-3xl">1۲,۰۰۰+</p>
           <h3 className="text-sm">کودکان حمایت شده</h3>
         </div>
         <div className="h-3/4 bg-white rounded-2xl flex flex-col justify-between p-5">

@@ -42,7 +42,7 @@ export default function CampainsSection() {
             </p>
             <div className="mt-10">
               <Link
-                href={"#"}
+                href="/campaigns/tree"
                 className="bg-primary text-white py-3 px-8 rounded-full shadow-xl shadow-primary/40"
               >
                 شروع حمایت
@@ -67,7 +67,7 @@ export default function CampainsSection() {
             </p>
             <div className="mt-10">
               <Link
-                href={"#"}
+                href="/campaigns/school"
                 className="bg-primary text-white py-3 px-8 rounded-full shadow-xl shadow-primary/40"
               >
                 شروع حمایت

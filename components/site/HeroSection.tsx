@@ -34,7 +34,7 @@ export default function HeroSection() {
               <div className="size-3 rounded-full bg-primary shadow-xl shadow-primary/70"></div>
               <h4>کمپین فعال</h4>
             </div>
-            <p className="text-sm font-medium">مرداد ۱۴۰۵</p>
+            <p className="text-sm font-medium">مرداد 1۴۰۵</p>
           </div>
           <div className="mt-8">
             <div className="size-15 rounded-full bg-primary/20 flex items-center justify-center">

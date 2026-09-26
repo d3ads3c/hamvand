@@ -1,0 +1,90 @@
+export type CampaignUpdate = {
+  date: string;
+  title: string;
+  description: string;
+};
+
+export type CampaignSupporter = {
+  name: string;
+  amount: number;
+};
+
+export type Campaign = {
+  slug: string;
+  title: string;
+  status: string;
+  description: string;
+  detail: string;
+  image: string;
+  alt: string;
+  targetAmount: number;
+  raisedAmount: number;
+  donorCount: number;
+  averageMonthlySupport: number;
+  updates: CampaignUpdate[];
+  topSupporters: CampaignSupporter[];
+};
+
+export const campaigns: Campaign[] = [
+  {
+    slug: "tree",
+    title: "هر خانه بلوچ، یک نهال میوه",
+    status: "در حال اجرا",
+    description: "با تهیه نهال میوه، در برنامه کاشت محلی مشارکت کنید؛ نهالی که با همراهی جامعه میزبان می‌تواند بخشی از مسیر تقویت معیشت پایدار باشد.",
+    detail: "این کمپین برای همراهی با خانواده‌های بلوچ در کاشت نهال‌های میوه شکل گرفته است. مشارکت در هزینه تهیه نهال و پشتیبانی از کاشت محلی کمک می‌کند خانواده‌ها در مسیر ایجاد منابع پایدارتر قدم بردارند. جزئیات اجرایی هر مرحله باید با گزارش میدانی کانون به‌روزرسانی شود.",
+    image: "/img/donate-tree.jpeg",
+    alt: "نهال میوه برای کمپین هر خانه بلوچ یک نهال میوه",
+    targetAmount: 100000000,
+    raisedAmount: 64000000,
+    donorCount: 128,
+    averageMonthlySupport: 12000000,
+    updates: [
+      { date: "۱۴۰۵/۰۶/۱۵", title: "ثبت هدف کمپین", description: "هدف اولیه کمپین برای تهیه و پشتیبانی از نهال‌های میوه تعریف شده است. گزارش تعداد نهال‌های تهیه‌شده پس از تایید اطلاعات میدانی منتشر می‌شود." },
+      { date: "۱۴۰۵/۰۵/۲۸", title: "آماده‌سازی مسیر مشارکت", description: "اطلاعات کمپین برای همراهی خیرین آماده شده است. آمار این صفحه نمونه نمایشی است و تا اتصال سامانه مالی، آمار زنده محسوب نمی‌شود." },
+    ],
+    topSupporters: [
+      { name: "همراه نیکوکار ۱", amount: 5000000 },
+      { name: "همراه نیکوکار ۲", amount: 3000000 },
+      { name: "همراه نیکوکار ۳", amount: 2000000 },
+    ],
+  },
+  {
+    slug: "school",
+    title: "دبیرستان دخترانه ایراندخت",
+    status: "حمایت آموزشی",
+    description: "پشتیبانی از تاسیس دبیرستان شبانه‌روزی و تامین نوشت‌افزار دانش‌آموزان ۲۰ آبادی برای سال تحصیلی ۱۴۰۵–۱۴۰۶.",
+    detail: "کمپین ایراندخت با هدف گسترش دسترسی دختران به آموزش و پشتیبانی از نیازهای تحصیلی دانش‌آموزان شکل گرفته است. حمایت‌ها برای کمک به تاسیس دبیرستان شبانه‌روزی و تهیه نوشت‌افزار دانش‌آموزان ۲۰ آبادی برنامه‌ریزی شده‌اند. پیشرفت اجرایی و مالی باید با گزارش‌های تاییدشده کانون به‌روزرسانی شود.",
+    image: "/img/donate-school.jpg",
+    alt: "فضای آموزشی برای کمپین دبیرستان دخترانه ایراندخت",
+    targetAmount: 250000000,
+    raisedAmount: 92500000,
+    donorCount: 76,
+    averageMonthlySupport: 18000000,
+    updates: [
+      { date: "۱۴۰۵/۰۶/۲۰", title: "هدف آموزشی کمپین", description: "هدف کمپین پشتیبانی از آموزش دانش‌آموزان در ۲۰ آبادی و برنامه‌ریزی برای دبیرستان شبانه‌روزی است." },
+      { date: "۱۴۰۵/۰۶/۰۱", title: "آغاز دوره حمایت", description: "این صفحه برای انتشار خبرها و گزارش‌های تاییدشده کمپین در نظر گرفته شده است. آمار فعلی صرفا داده نمونه نمایشی است." },
+    ],
+    topSupporters: [
+      { name: "همراه نیکوکار ۱", amount: 10000000 },
+      { name: "همراه نیکوکار ۲", amount: 7500000 },
+      { name: "همراه نیکوکار ۳", amount: 5000000 },
+    ],
+  },
+];
+
+export function getCampaign(slug: string) {
+  return campaigns.find((campaign) => campaign.slug === slug);
+}
+
+export function getCampaignProgress(campaign: Campaign) {
+  return Math.min(100, Math.round((campaign.raisedAmount / campaign.targetAmount) * 100));
+}
+
+export function getCampaignEta(campaign: Campaign) {
+  const remaining = Math.max(0, campaign.targetAmount - campaign.raisedAmount);
+  return remaining === 0 ? 0 : Math.ceil(remaining / campaign.averageMonthlySupport);
+}
+
+export function formatToman(amount: number) {
+  return new Intl.NumberFormat("fa-IR").format(amount);
+}
