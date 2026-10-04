@@ -7,8 +7,8 @@ import Image from "next/image";
 
 export default function MissionSection() {
   return (
-    <section className="px-20 py-10 h-110 flex gap-3">
-      <div className="w-1/3 h-full overflow-hidden relative rounded-2xl">
+    <section className="grid grid-cols-1 gap-4 px-5 py-8 sm:px-10 lg:grid-cols-3 lg:px-20 lg:py-10">
+      <div className="relative aspect-4/3 overflow-hidden rounded-2xl lg:aspect-auto lg:min-h-[440px]">
         <Image
           src={"/img/helping-hand.webp"}
           fill
@@ -16,13 +16,13 @@ export default function MissionSection() {
           alt="کمک به نیازمندان"
         />
       </div>
-      <div className="w-1/3 h-full space-y-3">
-        <div className="h-1/4 bg-white flex items-center justify-between rounded-2xl p-5">
-          <p className="font-black text-3xl">۸,۵۰۰+</p>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="flex min-h-24 items-center justify-between gap-4 rounded-2xl bg-white p-5">
+          <p className="text-2xl font-black sm:text-3xl">۸,۵۰۰+</p>
           <h3 className="text-sm">کمک‌های پزشکی ارائه‌شده</h3>
         </div>
-        <div className="h-3/4 bg-white rounded-2xl flex flex-col justify-between p-5">
-          <div className="space-y-5">
+        <div className="flex min-h-[320px] flex-col justify-between gap-6 rounded-2xl bg-white p-5 sm:col-span-2 sm:p-6 lg:col-span-1">
+          <div className="space-y-4">
             <HugeiconsIcon
               icon={AiVisionRecognitionIcon}
               size={70}
@@ -37,13 +37,13 @@ export default function MissionSection() {
           </p>
         </div>
       </div>
-      <div className="w-1/3 h-full space-y-3">
-        <div className="h-1/4 bg-white flex items-center justify-between rounded-2xl p-5">
-          <p className="font-black text-3xl">1۲,۰۰۰+</p>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="flex min-h-24 items-center justify-between gap-4 rounded-2xl bg-white p-5">
+          <p className="text-2xl font-black sm:text-3xl">1۲,۰۰۰+</p>
           <h3 className="text-sm">کودکان حمایت شده</h3>
         </div>
-        <div className="h-3/4 bg-white rounded-2xl flex flex-col justify-between p-5">
-          <div className="space-y-5">
+        <div className="flex min-h-[320px] flex-col justify-between gap-6 rounded-2xl bg-white p-5 sm:col-span-2 sm:p-6 lg:col-span-1">
+          <div className="space-y-4">
             <HugeiconsIcon
               icon={AnalyticsUpIcon}
               size={70}

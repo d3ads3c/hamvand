@@ -1,80 +1,52 @@
 import Image from "next/image";
 import Link from "next/link";
+import { formatShopToman, shopProducts, treeOptions } from "@/lib/shop";
+
+const featuredTreeIds = ["apple", "olive", "mango", "banana"] as const;
+const treeEmojis: Record<(typeof featuredTreeIds)[number], string> = {
+  apple: "🍎",
+  olive: "🫒",
+  mango: "🥭",
+  banana: "🍌",
+};
+
+const featuredTrees = featuredTreeIds.map((id) => {
+  const tree = treeOptions.find((option) => option.id === id);
+  return { ...tree!, emoji: treeEmojis[id] };
+});
+const treeProductPrice = shopProducts.find((product) => product.slug === "plant-a-tree")?.price ?? 0;
 
 export default function TreeSection() {
   return (
-    <section className="px-20 pt-18">
-      <div className="flex items-center justify-between">
-        <div className="w-1/2">
-          <div className="bg-white w-fit text-primary text-sm font-bold rounded-full py-2 px-5">
-            <h1>کمپین های هموند</h1>
-          </div>
-          <h2 className="font-black mt-8 leading-18 text-5xl">
-            کاشت یک نهال
-            <br /> تنها با خرید آنلاین آن
-          </h2>
+    <section className="px-5 pt-10 sm:px-10 sm:pt-14 lg:px-20 lg:pt-18">
+      <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
+        <div className="max-w-2xl">
+          <p className="w-fit rounded-full bg-white px-5 py-2 text-sm font-bold text-primary">نهال‌های هموند</p>
+          <h2 className="mt-4 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">یک نهال بکارید،<br className="hidden sm:block" /> امیدی به یادگار بگذارید</h2>
         </div>
-        <div className="w-1/2">
-          <p className="text-sm">
-            شما می توانید با تهیه نهال های تعریف شده کانون همیاری و نیکوکاری
-            هموند، آن را در خانه یک هموطن بلوچ بکارید به نام انتخابی شما و به
-            همراه گواهی دیجیتال در اپلیکیشن هموند.
-          </p>
-        </div>
-      </div>
-      <div className="my-10 space-y-5">
-        <div className="rounded-3xl p-5 bg-white flex items-center gap-6">
-          <div className="w-1/2 rounded-2xl overflow-hidden relative h-70">
-            <Image
-              src={"/img/donate-tree.jpeg"}
-              fill
-              className="object-center object-cover"
-              alt="اهدای درخت به بلوچستان"
-            />
-          </div>
-          <div className="w-1/2 space-y-12">
-            <h2 className="text-2xl font-bold">
-              پویش هر خانه بلوچ یک نهال میوه
-            </h2>
-            <p className="text-sm pl-20">
-              با بیش از ۵۰۰ برنامه محلی، جوامع را از طریق کمک‌های غذایی، حمایت
-              پایدار و توانمندسازی تقویت می‌کنیم.
-            </p>
-            <div className="mt-10">
-              <Link
-                href="/campaigns/tree"
-                className="bg-primary text-white py-3 px-8 rounded-full shadow-xl shadow-primary/40"
-              >
-                شروع حمایت
+        <p className="max-w-xl text-sm leading-7 text-black/65 sm:text-base sm:leading-8">
+          نوع نهال را انتخاب کنید و نامی را برای ثبت در یادگاری همراهی‌تان وارد کنید. هر خرید از این بخش به صفحه سفارش نهال می‌رود.
+        </p>
+      </header>
+
+      <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {featuredTrees.map((tree) => (
+          <article key={tree.id} className="overflow-hidden rounded-2xl border border-black/5 bg-white">
+            <div className="relative aspect-4/3 overflow-hidden bg-background">
+              <Image src="/img/donate-tree.jpeg" fill sizes="(max-width: 640px) 100vw, (max-width: 1279px) 50vw, 25vw" className="object-cover" alt={`نهال درخت ${tree.label}`} />
+              <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-primary">نهال میوه</span>
+              <span aria-hidden="true" className="absolute bottom-3 left-3 flex size-12 items-center justify-center rounded-full bg-white/95 text-2xl">{tree.emoji}</span>
+            </div>
+            <div className="p-4 sm:p-5">
+              <h3 className="text-xl font-black">نهال {tree.label}</h3>
+              <p className="mt-2 min-h-12 text-sm leading-6 text-black/55">با نام دلخواه شما و یادگاری دیجیتال همراهی.</p>
+              <p className="mt-4 border-t border-black/10 pt-3 text-base font-black text-primary">{formatShopToman(treeProductPrice)} <span className="text-xs font-bold">تومان</span></p>
+              <Link href={`/shop/plant-a-tree?tree=${tree.id}`} className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90">
+                خرید نهال {tree.label}
               </Link>
             </div>
-          </div>
-        </div>
-        <div className="rounded-3xl p-5 bg-white flex items-center gap-6">
-          <div className="w-1/2 rounded-2xl overflow-hidden relative h-70">
-            <Image
-              src={"/img/donate-school.jpg"}
-              fill
-              className="object-center object-cover"
-              alt="اهدای درخت به بلوچستان"
-            />
-          </div>
-          <div className="w-1/2 space-y-12">
-            <h2 className="text-2xl font-bold">دبیرستان دخترانه ایراندخت</h2>
-            <p className="text-sm pl-20">
-              تاسیس دبیرستان شبانه روزی و تهیه نوشت افزار دانش آموزان 20 پارچه
-              آبادی برای سال تحصیلی 1405-1406
-            </p>
-            <div className="mt-10">
-              <Link
-                href="/campaigns/school"
-                className="bg-primary text-white py-3 px-8 rounded-full shadow-xl shadow-primary/40"
-              >
-                شروع حمایت
-              </Link>
-            </div>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );

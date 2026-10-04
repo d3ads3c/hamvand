@@ -36,7 +36,7 @@ export default function AboutPage() {
       </section>
       <section className="py-14">
         <h2 className="text-3xl font-black">ارزش‌هایی که راهنمای ما هستند</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {values.map((value, index) => <article key={value.title} className="rounded-2xl bg-white p-7"><p className="text-sm font-bold text-primary">۰{index + 1}</p><h3 className="mt-3 text-xl font-bold">{value.title}</h3><p className="mt-3 leading-7 text-black/70">{value.description}</p></article>)}
         </div>
       </section>

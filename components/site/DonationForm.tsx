@@ -44,11 +44,11 @@ export default function DonationForm({ campaignName }: { campaignName: string })
         {frequency === "monthly" && <p className="mt-2 text-xs leading-6 text-black/55">پرداخت ماهانه تا زمان فعال شدن زیرساخت پرداخت ثبت یا تکرار نمی‌شود.</p>}
       </fieldset>
       <label className="mt-5 block text-sm font-bold" htmlFor="custom-amount">یا مبلغ دلخواه (تومان)</label>
-      <input id="custom-amount" type="number" min="1000" inputMode="numeric" value={customAmount} onChange={(event) => { setCustomAmount(event.target.value); setMessage(""); }} placeholder="مثلا ۳۰۰۰۰۰" className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-3 outline-none focus:border-primary" />
+      <input id="custom-amount" type="number" min="1000" inputMode="numeric" value={customAmount} onChange={(event) => { setCustomAmount(event.target.value); setMessage(""); }} placeholder="مثلا ۳۰۰۰۰۰" className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-primary/40" />
       <label className="mt-5 block text-sm font-bold" htmlFor="donor-name">نام حامی</label>
-      <input id="donor-name" name="donor-name" autoComplete="name" disabled={anonymous} required={!anonymous} placeholder={anonymous ? "نمایش به‌صورت حامی ناشناس" : "نام و نام خانوادگی"} className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-3 outline-none focus:border-primary disabled:text-black/45" />
+      <input id="donor-name" name="donor-name" autoComplete="name" disabled={anonymous} required={!anonymous} placeholder={anonymous ? "نمایش به‌صورت حامی ناشناس" : "نام و نام خانوادگی"} className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:text-black/45" />
       <label className="mt-4 block text-sm font-bold" htmlFor="donor-email">ایمیل برای رسید</label>
-      <input id="donor-email" name="donor-email" type="email" autoComplete="email" placeholder="name@example.com" className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-3 outline-none focus:border-primary" />
+      <input id="donor-email" name="donor-email" type="email" autoComplete="email" placeholder="name@example.com" className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-primary/40" />
       <label className="mt-4 flex items-start gap-3 text-sm leading-6">
         <input type="checkbox" checked={anonymous} onChange={(event) => setAnonymous(event.target.checked)} className="mt-1 size-4 accent-primary" />
         <span>نام من در فهرست عمومی حامیان نمایش داده نشود.</span>

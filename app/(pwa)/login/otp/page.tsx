@@ -18,7 +18,7 @@ function OtpContent() {
   const queryPhone = searchParams.get("phone") ?? "";
   const phone = /^09\d{9}$/.test(normalizeDigits(queryPhone)) ? normalizeDigits(queryPhone) : "";
   const [code, setCode] = useState("");
-  const [notice, setNotice] = useState("سرویس پیامک هنوز فعال نیست؛ این صفحه برای تست مرحله کد تایید آماده است.");
+  const [notice, setNotice] = useState("برای ورود آزمایشی، کد ۰۰۰۰۰ را وارد کنید.");
   const [seconds, setSeconds] = useState(0);
   const codeInput = useRef<HTMLInputElement>(null);
 
@@ -34,17 +34,28 @@ function OtpContent() {
 
   function resendCode() {
     if (seconds > 0) return;
-    setNotice("سرویس ارسال پیامک متصل نیست؛ کدی ارسال نشد.");
+    setNotice("کد آزمایشی برای ورود: ۰۰۰۰۰");
     setSeconds(60);
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!/^\d{6}$/.test(code)) {
-      setNotice("کد تایید باید ۶ رقم باشد.");
+    if (!/^\d{5}$/.test(code)) {
+      setNotice("کد تایید آزمایشی باید ۵ رقم باشد.");
       return;
     }
-    setNotice("تایید هویت هنوز فعال نیست؛ سرویس احراز هویت به این صفحه متصل نشده است.");
+    if (code !== "00000") {
+      setNotice("کد واردشده درست نیست. برای ورود آزمایشی از ۰۰۰۰۰ استفاده کنید.");
+      return;
+    }
+
+    try {
+      window.localStorage.setItem("hamvand-demo-authenticated", "true");
+      if (phone) window.localStorage.setItem("hamvand-demo-member-phone", phone);
+    } catch {
+      // Continue to the dashboard for this session if browser storage is unavailable.
+    }
+    router.push("/dashboard");
   }
 
   return (
@@ -78,22 +89,22 @@ function OtpContent() {
             <p className="text-sm font-bold text-primary">مرحله دوم ورود</p>
             <h2 className="mt-3 text-3xl font-black">کد تایید را وارد کنید</h2>
             <p className="mt-3 leading-7 text-black/60">
-              {phone ? <>کد ۶ رقمی برای شماره <span dir="ltr" className="font-bold text-black">{phone}</span></> : "برای آزمایش این مرحله، کد ۶ رقمی دلخواه وارد کنید."}
+              {phone ? <>کد ۵ رقمی برای شماره <span dir="ltr" className="font-bold text-black">{phone}</span></> : "برای ورود آزمایشی، کد ۰۰۰۰۰ را وارد کنید."}
             </p>
             <Link href="/login" className="mt-3 w-fit text-sm font-bold text-primary underline underline-offset-4">{phone ? "ویرایش شماره همراه" : "بازگشت به ورود با شماره"}</Link>
 
             <form onSubmit={handleSubmit} className="mt-8">
               <label htmlFor="otp" className="text-sm font-bold">کد یک‌بارمصرف</label>
-              <input ref={codeInput} id="otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" maxLength={6} value={code} onChange={(event) => { setCode(normalizeDigits(event.target.value).slice(0, 6)); setNotice(""); }} placeholder="------" className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-4 text-center text-2xl tracking-[0.5em] outline-none focus:border-primary" />
+              <input ref={codeInput} id="otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" maxLength={5} value={code} onChange={(event) => { setCode(normalizeDigits(event.target.value).slice(0, 5)); setNotice(""); }} placeholder="00000" className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-4 text-center text-2xl tracking-[0.5em] outline-none focus-visible:ring-2 focus-visible:ring-primary/40" />
               <div className="mt-4 flex items-center justify-between gap-3 text-sm">
                 <span className="text-black/55">کدی دریافت نکردید؟</span>
-                <button type="button" disabled={seconds > 0} onClick={resendCode} className="font-bold text-primary disabled:text-black/35">ارسال دوباره {seconds > 0 ? `(${seconds} ثانیه)` : ""}</button>
+                <button type="button" disabled={seconds > 0} onClick={resendCode} className={`font-bold ${seconds > 0 ? "text-black/35" : "text-primary"}`}>ارسال دوباره {seconds > 0 ? `(${seconds} ثانیه)` : ""}</button>
               </div>
               <button type="submit" className="mt-6 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary/90">تایید و ورود</button>
             </form>
 
             <p aria-live="polite" role="status" className="mt-5 min-h-12 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">{notice}</p>
-            <p className="mt-6 text-center text-xs leading-6 text-black/45">این صفحه در حالت آزمایشی است؛ وارد کردن کد، ورود واقعی انجام نمی‌دهد.</p>
+            <p className="mt-6 text-center text-xs leading-6 text-black/45">ورود آزمایشی با کد ۰۰۰۰۰ انجام می‌شود؛ احراز هویت واقعی هنوز فعال نیست.</p>
           </div>
           <footer className="text-center text-xs text-black/45">کانون همیاری و نیکوکاری هموند</footer>
         </section>

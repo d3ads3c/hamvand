@@ -18,8 +18,8 @@ export default function CampaignsPage() {
       <div className="mt-12 space-y-6">
         {campaigns.map((campaign) => {
           const progress = getCampaignProgress(campaign);
-          return <article key={campaign.slug} className="grid overflow-hidden rounded-3xl bg-white md:grid-cols-2">
-            <div className="relative min-h-72">
+          return <article key={campaign.slug} className="grid overflow-hidden rounded-3xl bg-white lg:grid-cols-2">
+            <div className="relative min-h-60 sm:min-h-72">
               <Image src={campaign.image} alt={campaign.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
             </div>
             <div className="flex flex-col items-start justify-center p-7 sm:p-10">

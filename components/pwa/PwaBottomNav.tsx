@@ -1,6 +1,6 @@
 "use client";
 
-import { Home01Icon, NewsIcon, TreeIcon, Wallet01Icon } from "@hugeicons/core-free-icons";
+import { Home01Icon, NewsIcon, TreeIcon, UserGroupIcon, Wallet01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 const destinations = [
   { href: "/dashboard", label: "خانه", icon: Home01Icon },
   { href: "/dashboard/campaigns", label: "کمپین‌ها", icon: TreeIcon },
+  { href: "/dashboard/community", label: "باشگاه", icon: UserGroupIcon },
   { href: "/dashboard/donate", label: "حمایت", icon: Wallet01Icon },
   { href: "/dashboard/blogs", label: "مجله", icon: NewsIcon },
 ];
@@ -15,7 +16,7 @@ const destinations = [
 export default function PwaBottomNav() {
   const pathname = usePathname();
 
-  if (!pathname.startsWith("/dashboard")) return null;
+  if (!pathname.startsWith("/dashboard") || pathname.startsWith("/dashboard/community/certificates/")) return null;
 
   return (
     <nav aria-label="ناوبری اپلیکیشن" className="fixed inset-x-0 bottom-0 z-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">

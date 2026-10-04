@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteUrl) return [];
 
   const baseUrl = siteUrl.replace(/\/$/, "");
-  const routes = ["", "/programs", "/campaigns", ...campaigns.map(({ slug }) => `/campaigns/${slug}`), "/about", "/contact", "/donate"];
+  const routes = ["", "/programs", "/campaigns", ...campaigns.map(({ slug }) => `/campaigns/${slug}`), "/about", "/contact", "/donate", "/shop", "/archive"];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,

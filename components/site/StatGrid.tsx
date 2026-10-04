@@ -4,9 +4,9 @@ import Image from "next/image";
 
 export default function StatGrid() {
   return (
-    <section className="px-20 py-5 flex items-center gap-5 w-full h-130">
-      <div className="w-1/3 h-full space-y-3">
-        <div className="min-h-1/2 h-1/2 rounded-2xl relative overflow-hidden">
+    <section className="flex w-full flex-col gap-4 px-5 py-5 sm:px-10 lg:h-130 lg:flex-row lg:items-center lg:gap-5 lg:px-20">
+      <div className="w-full space-y-3 lg:h-full lg:w-1/3">
+        <div className="relative aspect-4/3 overflow-hidden rounded-2xl lg:aspect-auto lg:h-1/2 lg:min-h-1/2">
           <Image
             src={"/img/charity-donate.png"}
             fill
@@ -14,9 +14,9 @@ export default function StatGrid() {
             alt="همیاری و خیرخواهی"
           />
         </div>
-        <div className="h-1/2 bg-white rounded-2xl flex flex-col justify-between p-5">
-          <div className="bg-slate-50 rounded-xl p-5 border border-black/10 flex items-center justify-between">
-            <h4 className="font-bold text-4xl">120+</h4>
+        <div className="flex min-h-75 flex-col justify-between gap-6 rounded-2xl bg-white p-5 sm:p-6 lg:h-1/2 lg:min-h-1/2">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/10 bg-slate-50 p-4 sm:p-5">
+            <h4 className="text-3xl font-bold sm:text-4xl">120+</h4>
             <h3 className="text-sm">خیرخواه فعال</h3>
           </div>
           <div>
@@ -30,9 +30,9 @@ export default function StatGrid() {
           </div>
         </div>
       </div>
-      <div className="w-1/3 h-full">
-        <div className="h-full bg-white rounded-2xl flex flex-col justify-between p-5">
-          <HugeiconsIcon icon={AlmsIcon} size={70} className="text-primary" />
+      <div className="w-full lg:h-full lg:w-1/3">
+        <div className="flex min-h-110 flex-col justify-between gap-6 rounded-2xl bg-white p-5 sm:p-6 lg:h-full lg:min-h-130">
+          <HugeiconsIcon icon={AlmsIcon} size={56} className="text-primary sm:size-17.5" />
           <div>
             <h2 className="font-bold text-xl">حمایت دلسوزانه</h2>
             <p className="text-sm mt-3">
@@ -40,20 +40,20 @@ export default function StatGrid() {
               نیازمند می‌رسانیم.
             </p>
           </div>
-          <div className="bg-slate-50 rounded-xl p-5 border border-black/10 flex flex-col justify-between">
-            <h4 className="font-bold text-5xl">50,000+</h4>
-            <h3 className="text-sm mt-20">
+          <div className="flex min-h-36 flex-col justify-between gap-5 rounded-xl border border-black/10 bg-slate-50 p-4 sm:p-5">
+            <h4 className="text-4xl font-bold sm:text-5xl">50,000+</h4>
+            <h3 className="mt-4 text-sm sm:mt-8 lg:mt-20">
               بیش از ۵۰٬۰۰۰ وعده غذا تحویل داده شده است.
             </h3>
           </div>
         </div>
       </div>
-      <div className="w-1/3 h-full space-y-3">
-        <div className="h-1/2 bg-white rounded-2xl flex flex-col justify-between p-5">
+      <div className="w-full space-y-3 lg:h-full lg:w-1/3">
+        <div className="flex min-h-75 flex-col justify-between gap-6 rounded-2xl bg-white p-5 sm:p-6 lg:h-1/2 lg:min-h-1/2">
           <HugeiconsIcon
             icon={HeartHandshakeIcon}
-            size={70}
-            className="text-primary"
+            size={56}
+            className="text-primary sm:size-17.5"
           />
           <div>
             <h2 className="font-bold text-xl">شفاف و قابل اعتماد</h2>
@@ -63,7 +63,7 @@ export default function StatGrid() {
             </p>
           </div>
         </div>
-        <div className="min-h-1/2 h-1/2 rounded-2xl relative overflow-hidden">
+        <div className="relative aspect-4/3 overflow-hidden rounded-2xl lg:aspect-auto lg:h-1/2 lg:min-h-1/2">
           <Image
             src={"/img/charity-hand.png"}
             fill

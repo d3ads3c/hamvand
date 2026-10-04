@@ -36,6 +36,17 @@ export default function DashboardPage() {
           {/* <p className="mt-3 text-xs leading-6 text-black/50">آمار حساب در نسخه نمایشی است. برای نمایش اطلاعات شخصی واقعی، ورود امن و اتصال پایگاه داده لازم است.</p> */}
         </section>
 
+        <section className="mt-6 rounded-2xl bg-primary/10 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div>
+            <p className="text-sm font-bold text-primary">همراهی ماهانه</p>
+            <h2 className="mt-1 text-xl font-black">اشتراک همراه هموند</h2>
+            <p className="mt-2 text-sm leading-6 text-black/60">جزئیات عضویت و مبلغ اشتراک را ببینید.</p>
+          </div>
+          <Link href="/dashboard/subscription" className="mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-white sm:mt-0">
+            مشاهده اشتراک و پرداخت
+          </Link>
+        </section>
+
         <section className="mt-10">
           <div className="flex items-end justify-between gap-4">
             <div><p className="text-sm font-bold text-primary">همراهی فعال</p><h2 className="mt-1 text-2xl font-black">کمپین‌های هموند</h2></div>

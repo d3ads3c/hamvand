@@ -64,7 +64,7 @@ export default function LoginPage() {
                 <input id="phone" type="tel" name="phone" autoComplete="tel-national" inputMode="tel" dir="ltr" value={phone} onChange={(event) => { setPhone(event.target.value); setError(""); }} placeholder="۰۹۱۲۳۴۵۶۷۸۹" className="min-w-0 flex-1 bg-transparent px-4 py-4 text-left outline-none" />
                 <span className="flex items-center border-l border-black/10 px-4 text-sm text-black/55" dir="ltr">+۹۸</span>
               </div>
-              <p className="mt-2 text-xs text-black/50">شماره را با ۰۹ وارد کنید.</p>
+              <p className="mt-2 text-xs text-black/50">شماره را با ۰۹ وارد کنید. کد تایید آزمایشی: ۰۰۰۰۰</p>
               <button type="submit" className="mt-6 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary/90">ادامه</button>
             </form>
             <p aria-live="polite" role="status" className="mt-5 min-h-12 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">{error || "پس از وارد کردن شماره، به صفحه جداگانه کد تایید می‌روید."}</p>
