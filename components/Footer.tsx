@@ -24,6 +24,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-white/80">
             <li><Link className="hover:text-white" href="/programs">برنامه‌های حمایتی</Link></li>
             <li><Link className="hover:text-white" href="/campaigns">کمپین‌های نیکوکاری</Link></li>
+            <li><Link className="hover:text-white" href="/poyesh">پویش‌های همیشگی</Link></li>
             <li><Link className="hover:text-white" href="/shop">فروشگاه همراهی</Link></li>
             <li><Link className="hover:text-white" href="/archive">آرشیو تصاویر</Link></li>
             <li><Link className="hover:text-white" href="/about">درباره هموند</Link></li>

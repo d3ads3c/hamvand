@@ -11,6 +11,7 @@ export default function HeadBar() {
     { href: "/", label: "خانه" },
     { href: "/programs", label: "برنامه‌ها" },
     { href: "/campaigns", label: "کمپین‌ها" },
+    { href: "/poyesh", label: "پویش" },
     { href: "/shop", label: "فروشگاه" },
     { href: "/archive", label: "آرشیو تصاویر" },
     { href: "/about", label: "درباره ما" },
@@ -36,7 +37,7 @@ export default function HeadBar() {
         <nav aria-label="ناوبری اصلی" className="hidden xl:block">
           <ul className="flex items-center justify-center gap-1 rounded-full bg-white p-1 text-sm">
           {navigation.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <li key={item.href}>
                 <Link
@@ -65,7 +66,7 @@ export default function HeadBar() {
       {menuOpen && <nav id="mobile-site-navigation" aria-label="ناوبری موبایل" className="absolute inset-x-4 top-full mt-2 rounded-2xl border border-black/5 bg-white p-3 xl:hidden">
         <ul className="grid gap-1">
           {navigation.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return <li key={item.href}><Link href={item.href} onClick={() => setMenuOpen(false)} aria-current={isActive ? "page" : undefined} className={`block rounded-xl px-4 py-3 text-sm font-bold transition-colors ${isActive ? "bg-primary text-white" : "hover:bg-primary/5"}`}>{item.label}</Link></li>;
           })}
         </ul>

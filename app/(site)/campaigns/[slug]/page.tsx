@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CampaignReviews from "@/components/site/CampaignReviews";
+import DonorsSection from "@/components/site/DonorsSection";
 import { campaigns, formatToman, getCampaign, getCampaignEta, getCampaignProgress } from "@/lib/campaigns";
 
 type CampaignPageProps = { params: Promise<{ slug: string }> };
@@ -95,21 +97,10 @@ export default async function CampaignDetailPage({ params }: CampaignPageProps) 
             ))}
           </ol>
         </article>
-        <aside className="rounded-3xl bg-white p-6 sm:p-8">
-          <h2 className="text-2xl font-black">حامیان برتر</h2>
-          <p className="mt-2 text-sm leading-6 text-black/60">نام‌ها به‌صورت ناشناس نمایش داده می‌شوند.</p>
-          <ol className="mt-5 divide-y divide-black/10">
-            {campaign.topSupporters.map((supporter, index) => (
-              <li key={supporter.name} className="flex items-center justify-between gap-3 py-4">
-                <span className="flex items-center gap-3"><span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{formatToman(index + 1)}</span><span className="font-bold">{supporter.name}</span></span>
-                <span className="text-sm">{formatToman(supporter.amount)} تومان</span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-3 text-xs leading-6 text-black/50">فهرست و مبالغ فعلی نمونه هستند. نمایش نام یا مبلغ واقعی باید با رضایت حامی و تایید ثبت مالی انجام شود.</p>
-          <Link href={`/donate?campaign=${campaign.slug}`} className="mt-6 flex justify-center rounded-full bg-primary px-6 py-3 font-bold text-white">به جمع حامیان بپیوندید</Link>
-        </aside>
+        <DonorsSection donors={campaign.donors} donateHref={`/donate?campaign=${campaign.slug}`} />
       </section>
+
+      <CampaignReviews campaignSlug={campaign.slug} />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import BannerSection from "@/components/site/BannerSection";
 import CampainsSection from "@/components/site/CampainsSection";
-import HeroSection from "@/components/site/HeroSection";
+import HeroSlider from "@/components/site/HeroSlider";
 import MissionSection from "@/components/site/MissionSection";
 import StatGrid from "@/components/site/StatGrid";
 import TreeSection from "@/components/site/TreeSection";
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <HeroSection />
+      <HeroSlider />
       <StatGrid />
       <CampainsSection />
       <BannerSection />

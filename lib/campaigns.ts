@@ -9,6 +9,13 @@ export type CampaignSupporter = {
   amount: number;
 };
 
+export type CampaignDonor = {
+  id: string;
+  name: string | null;
+  amount: number;
+  date: string;
+};
+
 export type Campaign = {
   slug: string;
   title: string;
@@ -23,6 +30,7 @@ export type Campaign = {
   averageMonthlySupport: number;
   updates: CampaignUpdate[];
   topSupporters: CampaignSupporter[];
+  donors: CampaignDonor[];
 };
 
 export const campaigns: Campaign[] = [
@@ -36,7 +44,7 @@ export const campaigns: Campaign[] = [
     alt: "نهال میوه برای کمپین هر خانه بلوچ یک نهال میوه",
     targetAmount: 100000000,
     raisedAmount: 64000000,
-    donorCount: 128,
+    donorCount: 5,
     averageMonthlySupport: 12000000,
     updates: [
       { date: "۱۴۰۵/۰۶/۱۵", title: "ثبت هدف کمپین", description: "هدف اولیه کمپین برای تهیه و پشتیبانی از نهال‌های میوه تعریف شده است. گزارش تعداد نهال‌های تهیه‌شده پس از تایید اطلاعات میدانی منتشر می‌شود." },
@@ -46,6 +54,13 @@ export const campaigns: Campaign[] = [
       { name: "همراه نیکوکار ۱", amount: 5000000 },
       { name: "همراه نیکوکار ۲", amount: 3000000 },
       { name: "همراه نیکوکار ۳", amount: 2000000 },
+    ],
+    donors: [
+      { id: "tree-donor-1", name: "مریم نمونه", amount: 2500000, date: "2026-10-21" },
+      { id: "tree-donor-2", name: null, amount: 1200000, date: "2026-10-19" },
+      { id: "tree-donor-3", name: null, amount: 800000, date: "2026-10-16" },
+      { id: "tree-donor-4", name: "رضا نمونه", amount: 500000, date: "2026-10-12" },
+      { id: "tree-donor-5", name: null, amount: 300000, date: "2026-10-08" },
     ],
   },
   {
@@ -58,7 +73,7 @@ export const campaigns: Campaign[] = [
     alt: "فضای آموزشی برای کمپین دبیرستان دخترانه ایراندخت",
     targetAmount: 250000000,
     raisedAmount: 92500000,
-    donorCount: 76,
+    donorCount: 5,
     averageMonthlySupport: 18000000,
     updates: [
       { date: "۱۴۰۵/۰۶/۲۰", title: "هدف آموزشی کمپین", description: "هدف کمپین پشتیبانی از آموزش دانش‌آموزان در ۲۰ آبادی و برنامه‌ریزی برای دبیرستان شبانه‌روزی است." },
@@ -68,6 +83,13 @@ export const campaigns: Campaign[] = [
       { name: "همراه نیکوکار ۱", amount: 10000000 },
       { name: "همراه نیکوکار ۲", amount: 7500000 },
       { name: "همراه نیکوکار ۳", amount: 5000000 },
+    ],
+    donors: [
+      { id: "school-donor-1", name: "سارا نمونه", amount: 4000000, date: "2026-10-22" },
+      { id: "school-donor-2", name: null, amount: 2200000, date: "2026-10-20" },
+      { id: "school-donor-3", name: null, amount: 1000000, date: "2026-10-17" },
+      { id: "school-donor-4", name: "علی نمونه", amount: 700000, date: "2026-10-13" },
+      { id: "school-donor-5", name: null, amount: 400000, date: "2026-10-09" },
     ],
   },
 ];

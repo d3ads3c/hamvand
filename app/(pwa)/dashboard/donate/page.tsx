@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef, useState } from "react";
-import { campaigns, formatToman, getCampaignProgress } from "@/lib/campaigns";
+import NonCashContributionForm from "@/components/pwa/NonCashContributionForm";
+import { formatToman } from "@/lib/campaigns";
+import { donationWorkgroups } from "@/lib/pwa-donation-workgroups";
 
 const donationAmounts = [100000, 250000, 500000, 1000000];
 type DonationStage = "select" | "review" | "complete";
 
 export default function PwaDonatePage() {
+  const [workgroupIndex, setWorkgroupIndex] = useState(0);
   const [campaignIndex, setCampaignIndex] = useState(0);
   const [amount, setAmount] = useState(donationAmounts[1]);
   const [customAmount, setCustomAmount] = useState("");
@@ -17,13 +19,21 @@ export default function PwaDonatePage() {
   const [notice, setNotice] = useState("");
   const [stage, setStage] = useState<DonationStage>("select");
   const touchStartX = useRef<number | null>(null);
-  const selectedCampaign = campaigns[campaignIndex];
-  const progress = selectedCampaign ? getCampaignProgress(selectedCampaign) : 0;
+  const selectedWorkgroup = donationWorkgroups[workgroupIndex];
+  const selectedCampaign = selectedWorkgroup.campaigns[campaignIndex];
+  const progress = Math.min(100, Math.round((selectedCampaign.raisedAmount / selectedCampaign.targetAmount) * 100));
   const parsedCustomAmount = Number(customAmount);
   const selectedAmount = customSelected ? parsedCustomAmount : amount;
 
   function moveCampaign(direction: -1 | 1) {
-    setCampaignIndex((current) => (current + direction + campaigns.length) % campaigns.length);
+    const campaignCount = selectedWorkgroup.campaigns.length;
+    setCampaignIndex((current) => (current + direction + campaignCount) % campaignCount);
+    setNotice("");
+  }
+
+  function selectWorkgroup(index: number) {
+    setWorkgroupIndex(index);
+    setCampaignIndex(0);
     setNotice("");
   }
 
@@ -59,7 +69,7 @@ export default function PwaDonatePage() {
         <header>
           <p className="text-sm font-bold text-primary">یک قدم برای همراهی</p>
           <h1 className="mt-2 text-3xl font-black sm:text-4xl">حمایت از یک کمپین</h1>
-          <p className="mt-3 leading-7 text-black/60">کمپین را انتخاب کنید، مبلغ را مشخص کنید و تعیین کنید نامتان در فهرست حامیان نمایش داده شود یا نه.</p>
+          <p className="mt-3 leading-7 text-black/60">کارگروه و کمپین موردنظرتان را انتخاب کنید، مبلغ را مشخص کنید و درباره نمایش نامتان تصمیم بگیرید.</p>
         </header>
 
         {stage === "complete" ? (
@@ -77,13 +87,39 @@ export default function PwaDonatePage() {
           </section>
         ) : (
         <form onSubmit={handleSubmit} className="mt-7 space-y-5">
-          <section aria-roledescription="carousel" aria-label="انتخاب کمپین">
+          <section aria-labelledby="workgroups-heading" className="rounded-2xl bg-white p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="workgroups-heading" className="text-lg font-black">انتخاب کارگروه</h2>
+              <span className="shrink-0 text-xs text-black/45">۰۴ حوزه</span>
+            </div>
+            <div dir="rtl" className="-mx-5 mt-4 overflow-x-auto overscroll-x-contain px-5 pb-2 sm:-mx-6 sm:px-6">
+            <div role="group" aria-label="کارگروه‌های پشتیبانی" className="flex snap-x snap-mandatory gap-2">
+              {donationWorkgroups.map((workgroup, index) => (
+                <button
+                  key={workgroup.name}
+                  type="button"
+                  aria-pressed={index === workgroupIndex}
+                  onClick={(event) => {
+                    selectWorkgroup(index);
+                    event.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                  }}
+                  className={`touch-manipulation flex min-h-10 w-32 shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-full border px-3 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${index === workgroupIndex ? "border-primary bg-primary text-white shadow-md shadow-primary/20" : "border-black/10 bg-background text-black/70 hover:border-primary/50 hover:text-primary"}`}
+                >
+                  <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${index === workgroupIndex ? "bg-white" : "bg-primary/40"}`} />
+                  {workgroup.name}
+                </button>
+              ))}
+            </div>
+            </div>
+          </section>
+
+          <section aria-roledescription="carousel" aria-label={`کمپین‌های ${selectedWorkgroup.name}`}>
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-lg font-black">انتخاب کمپین</h2>
+              <h2 className="text-lg font-black">انتخاب کمپین نمونه · {selectedWorkgroup.name}</h2>
               <div className="flex items-center gap-2">
-                <button type="button" aria-label="کمپین قبلی" onClick={() => moveCampaign(-1)} disabled={campaigns.length < 2} className="touch-manipulation flex size-11 items-center justify-center rounded-full bg-white text-lg font-bold text-primary shadow-sm disabled:opacity-40">‹</button>
-                <span className="min-w-12 text-center text-xs text-black/55">{formatToman(campaignIndex + 1)} / {formatToman(campaigns.length)}</span>
-                <button type="button" aria-label="کمپین بعدی" onClick={() => moveCampaign(1)} disabled={campaigns.length < 2} className="touch-manipulation flex size-11 items-center justify-center rounded-full bg-white text-lg font-bold text-primary shadow-sm disabled:opacity-40">›</button>
+                <button type="button" aria-label="کمپین قبلی" onClick={() => moveCampaign(-1)} disabled={selectedWorkgroup.campaigns.length < 2} className="touch-manipulation flex size-11 items-center justify-center rounded-full bg-white text-lg font-bold text-primary shadow-sm disabled:opacity-40">‹</button>
+                <span className="min-w-12 text-center text-xs text-black/55">{formatToman(campaignIndex + 1)} / {formatToman(selectedWorkgroup.campaigns.length)}</span>
+                <button type="button" aria-label="کمپین بعدی" onClick={() => moveCampaign(1)} disabled={selectedWorkgroup.campaigns.length < 2} className="touch-manipulation flex size-11 items-center justify-center rounded-full bg-white text-lg font-bold text-primary shadow-sm disabled:opacity-40">›</button>
               </div>
             </div>
             {selectedCampaign && (
@@ -94,8 +130,7 @@ export default function PwaDonatePage() {
                 </div>
                 <div className="p-5 sm:p-6">
                   <div className="flex items-start justify-between gap-3">
-                    <div><p className="text-xs font-bold text-primary">کمپین {formatToman(campaignIndex + 1)} از {formatToman(campaigns.length)}</p><h3 className="mt-1 text-xl font-black">{selectedCampaign.title}</h3></div>
-                    <Link href={`/campaigns/${selectedCampaign.slug}`} className="shrink-0 text-xs font-bold text-primary">جزئیات</Link>
+                    <div><p className="text-xs font-bold text-primary">کمپین نمونه {formatToman(campaignIndex + 1)} از {formatToman(selectedWorkgroup.campaigns.length)}</p><h3 className="mt-1 text-xl font-black">{selectedCampaign.title}</h3></div>
                   </div>
                   <p className="mt-3 line-clamp-2 text-sm leading-7 text-black/65">{selectedCampaign.description}</p>
                   <div className="mt-5 flex justify-between gap-3 text-xs"><span>پیشرفت نمونه: {progress}٪</span><span>{formatToman(selectedCampaign.raisedAmount)} از {formatToman(selectedCampaign.targetAmount)} تومان</span></div>
@@ -104,7 +139,7 @@ export default function PwaDonatePage() {
               </article>
             )}
             <div className="mt-3 flex justify-center gap-2" aria-label="انتخاب کمپین">
-              {campaigns.map((campaign, index) => <button key={campaign.slug} type="button" aria-label={`رفتن به کمپین ${campaign.title}`} aria-pressed={index === campaignIndex} onClick={() => { setCampaignIndex(index); setNotice(""); }} className={`touch-manipulation flex h-11 w-11 items-center justify-center rounded-full transition-all ${index === campaignIndex ? "bg-primary/10" : "hover:bg-primary/5"}`}><span className={`h-2.5 rounded-full transition-all ${index === campaignIndex ? "w-7 bg-primary" : "w-2.5 bg-primary/25"}`} /></button>)}
+              {selectedWorkgroup.campaigns.map((campaign, index) => <button key={campaign.slug} type="button" aria-label={`رفتن به کمپین نمونه ${campaign.title}`} aria-pressed={index === campaignIndex} onClick={() => { setCampaignIndex(index); setNotice(""); }} className={`touch-manipulation flex h-11 w-11 items-center justify-center rounded-full transition-all ${index === campaignIndex ? "bg-primary/10" : "hover:bg-primary/5"}`}><span className={`h-2.5 rounded-full transition-all ${index === campaignIndex ? "w-7 bg-primary" : "w-2.5 bg-primary/25"}`} /></button>)}
             </div>
           </section>
 
@@ -115,7 +150,6 @@ export default function PwaDonatePage() {
                   <p className="text-xs font-bold text-primary">درباره کمپین</p>
                   <h2 className="mt-1 text-lg font-black">{selectedCampaign.title}</h2>
                 </div>
-                <Link href={`/campaigns/${selectedCampaign.slug}`} className="shrink-0 text-xs font-bold text-primary">جزئیات بیشتر</Link>
               </div>
               <p className="mt-3 line-clamp-3 text-sm leading-7 text-black/65">{selectedCampaign.detail}</p>
               <div className="mt-5 flex justify-between gap-3 text-xs"><span>پیشرفت نمونه: {progress}٪</span><span>{formatToman(selectedCampaign.raisedAmount)} از {formatToman(selectedCampaign.targetAmount)} تومان</span></div>
@@ -170,6 +204,7 @@ export default function PwaDonatePage() {
           </section>
         </form>
         )}
+        <NonCashContributionForm />
       </div>
     </main>
   );
