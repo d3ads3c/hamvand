@@ -37,8 +37,11 @@ export default function CampainsSection() {
               پویش هر خانه بلوچ یک نهال میوه
             </h2>
             <p className="text-sm leading-7 sm:pl-0 lg:pl-20">
-              با بیش از ۵۰۰ برنامه محلی، جوامع را از طریق کمک‌های غذایی، حمایت
-              پایدار و توانمندسازی تقویت می‌کنیم.
+              با خرید هزینه کاشت یک نهال درخت میوه در خانه یک روستایی هم وطن،
+              قدمی برای داشتن خانه ای بزرگتر و توانمند کردن خانواده بر میداریم.
+              این درخت به نام و یاد شما یا عزیزتان و یا به مناسب های موردعلاقه
+              تان کاشته خواهد شد و سند آن برایتان ارسال می شود و می توانید
+              سالانه شاهد رشد آن باشید. 
             </p>
             <div className="mt-2 lg:mt-10">
               <Link
@@ -60,7 +63,9 @@ export default function CampainsSection() {
             />
           </div>
           <div className="w-full space-y-5 lg:w-1/2 lg:space-y-12">
-            <h2 className="text-xl font-bold leading-snug sm:text-2xl">دبیرستان دخترانه ایراندخت</h2>
+            <h2 className="text-xl font-bold leading-snug sm:text-2xl">
+              دبیرستان دخترانه ایراندخت
+            </h2>
             <p className="text-sm leading-7 sm:pl-0 lg:pl-20">
               تاسیس دبیرستان شبانه روزی و تهیه نوشت افزار دانش آموزان 20 پارچه
               آبادی برای سال تحصیلی 1405-1406
