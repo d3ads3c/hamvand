@@ -53,10 +53,6 @@ export default function DonationForm({ campaignName }: { campaignName: string })
         <input type="checkbox" checked={anonymous} onChange={(event) => setAnonymous(event.target.checked)} className="mt-1 size-4 accent-primary" />
         <span>نام من در فهرست عمومی حامیان نمایش داده نشود.</span>
       </label>
-      <label className="mt-4 flex items-start gap-3 text-sm leading-6">
-        <input type="checkbox" required className="mt-1 size-4 accent-primary" />
-        <span>می‌دانم این فرم در حال حاضر پرداخت یا برداشت وجه انجام نمی‌دهد.</span>
-      </label>
       <div className="mt-6 flex items-center justify-between rounded-xl bg-background p-4"><span className="text-sm">مبلغ انتخابی</span><strong>{formatAmount(selectedAmount || 0)} تومان</strong></div>
       <button type="submit" className="mt-5 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20">مشاهده پیش‌نمایش حمایت</button>
       <p aria-live="polite" className="mt-4 min-h-6 text-sm leading-6 text-primary">{message}</p>

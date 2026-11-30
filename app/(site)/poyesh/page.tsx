@@ -6,11 +6,11 @@ import { formatPoyeshAmount, poyeshes } from "@/lib/poyesh";
 
 export const metadata: Metadata = {
   title: "پویش‌های هموند",
-  description: "پویش‌های همیشگی هموند برای همراهی با آموزش، محیط زیست و سلامت خانواده‌ها را ببینید.",
+  description: "پویش‌های همیشگی هموند برای مدرسه‌سازی، آموزش و پشتیبانی و همراهی با محیط زیست را ببینید.",
   alternates: { canonical: "/poyesh" },
   openGraph: {
     title: "پویش‌های همیشگی هموند",
-    description: "همراهی پیوسته در مسیر آموزش، محیط زیست و سلامت خانواده‌ها.",
+    description: "همراهی پیوسته در مسیر مدرسه‌سازی، پشتیبانی آموزشی و حفاظت از محیط زیست.",
   },
 };
 

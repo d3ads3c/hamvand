@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetails from "@/components/site/ProductDetails";
-import { shopProducts, treeOptions } from "@/lib/shop";
+import { getTreeOption, shopProducts } from "@/lib/shop";
 
 export const metadata: Metadata = {
   title: "جزئیات محصول | فروشگاه هموند",
@@ -18,6 +18,6 @@ export default async function ShopProductPage({
   const [{ slug }, { tree }] = await Promise.all([params, searchParams]);
   const product = shopProducts.find((item) => item.slug === slug);
   if (!product) notFound();
-  const initialTreeType = typeof tree === "string" ? treeOptions.find((option) => option.id === tree)?.id : undefined;
+  const initialTreeType = typeof tree === "string" ? getTreeOption(tree)?.id : undefined;
   return <ProductDetails product={product} initialTreeType={product.categoryKey === "tree" ? initialTreeType : undefined} />;
 }

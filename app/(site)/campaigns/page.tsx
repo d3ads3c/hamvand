@@ -6,9 +6,9 @@ import { campaigns, formatToman, getCampaignProgress } from "@/lib/campaigns";
 
 export const metadata: Metadata = {
   title: "کمپین‌های نیکوکاری",
-  description: "کمپین‌های فعال کانون هموند برای حمایت از آموزش دختران و کاشت نهال میوه در بلوچستان را ببینید و در یک اقدام روشن و هدفمند مشارکت کنید.",
+  description: "کمپین‌های کانون هموند برای حمایت از خوابگاه شبانه‌روزی ایراندخت، تهیه بسته‌های نوشت‌افزار و کاشت نهال میوه را ببینید.",
   alternates: { canonical: "/campaigns" },
-  openGraph: { title: "کمپین‌های نیکوکاری هموند", description: "در کمپین‌های آموزش و کاشت نهال کانون هموند همراه شوید." },
+  openGraph: { title: "کمپین‌های نیکوکاری هموند", description: "در کمپین‌های آموزشی و کاشت نهال کانون هموند همراه شوید." },
 };
 
 export default function CampaignsPage() {
@@ -26,11 +26,17 @@ export default function CampaignsPage() {
               <p className="rounded-full bg-primary/10 px-4 py-2 text-sm font-bold text-primary">{campaign.status}</p>
               <h2 className="mt-5 text-3xl font-black">{campaign.title}</h2>
               <p className="mt-4 leading-8 text-black/70">{campaign.description}</p>
-              <div className="mt-6 w-full max-w-md">
-                <div className="flex justify-between text-xs"><span>پیشرفت نمونه</span><span>{progress}٪</span></div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label={`پیشرفت ${campaign.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} /></div>
-                <p className="mt-2 text-xs text-black/60">{formatToman(campaign.raisedAmount)} از {formatToman(campaign.targetAmount)} تومان</p>
-              </div>
+              {campaign.targetAmount > 0 ? (
+                <div className="mt-6 w-full max-w-md">
+                  <div className="flex justify-between text-xs"><span>پیشرفت نمونه</span><span>{progress}٪</span></div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label={`پیشرفت ${campaign.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} /></div>
+                  <p className="mt-2 text-xs text-black/60">{formatToman(campaign.raisedAmount)} از {formatToman(campaign.targetAmount)} تومان</p>
+                </div>
+              ) : (
+                <p className="mt-6 rounded-xl bg-primary/5 px-4 py-3 text-sm text-black/65">
+                  اطلاعات مالی کمپین پس از تأیید منتشر می‌شود.
+                </p>
+              )}
               <Link href={`/campaigns/${campaign.slug}`} className="mt-6 rounded-full bg-primary px-7 py-3 text-white shadow-lg shadow-primary/20">مشاهده جزئیات کمپین</Link>
             </div>
           </article>;

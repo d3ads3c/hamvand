@@ -19,7 +19,7 @@ export default function DashboardPage() {
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">سلام، همراه هموند</h1>
             <p className="mt-2 text-sm leading-6 text-black/60">خلاصه فعالیت‌ها و مسیرهای مشارکت شما</p>
           </div>
-          {/* <Link href="/login" className="rounded-full bg-white px-4 py-2 text-sm font-bold text-primary shadow-sm">ورود به حساب</Link> */}
+          {/* <Link href="/login" className="rounded-full bg-white px-4 py-2 text-sm font-bold text-primary ">ورود به حساب</Link> */}
         </header>
 
         <section aria-label="آمار نمونه حساب کاربری" className="mt-7">
@@ -64,9 +64,17 @@ export default function DashboardPage() {
                     <p className="text-xs font-bold text-primary">{campaign.status}</p>
                     <h3 className="mt-2 text-lg font-black">{campaign.title}</h3>
                     <p className="mt-2 line-clamp-2 text-sm leading-6 text-black/65">{campaign.description}</p>
-                    <div className="mt-4 flex justify-between text-xs"><span>پیشرفت نمونه</span><span>{progress}٪</span></div>
-                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label={`پیشرفت نمونه ${campaign.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} /></div>
-                    <p className="mt-2 text-xs text-black/55">{formatToman(campaign.raisedAmount)} از {formatToman(campaign.targetAmount)} تومان</p>
+                    {campaign.targetAmount > 0 ? (
+                      <>
+                        <div className="mt-4 flex justify-between text-xs"><span>پیشرفت نمونه</span><span>{progress}٪</span></div>
+                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label={`پیشرفت نمونه ${campaign.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} /></div>
+                        <p className="mt-2 text-xs text-black/55">{formatToman(campaign.raisedAmount)} از {formatToman(campaign.targetAmount)} تومان</p>
+                      </>
+                    ) : (
+                      <p className="mt-4 rounded-xl bg-primary/5 px-3 py-2 text-xs leading-6 text-black/65">
+                        اطلاعات مالی کمپین پس از تأیید منتشر می‌شود.
+                      </p>
+                    )}
                     <Link href={`/campaigns/${campaign.slug}`} className="mt-4 text-sm font-bold text-primary">جزئیات در سایت عمومی</Link>
                   </div>
                 </article>

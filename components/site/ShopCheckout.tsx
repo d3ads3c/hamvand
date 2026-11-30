@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { bannerTemplates, formatShopToman, shopProducts, treeOptions } from "@/lib/shop";
+import { bannerTemplates, formatShopToman, getTreeOption, shopProducts } from "@/lib/shop";
 import { shopCartStorageKey, shopOrderStorageKey, type ShopCartItem, type ShopOrder } from "@/lib/shop-cart";
 
 export default function ShopCheckout() {
@@ -95,7 +95,7 @@ export default function ShopCheckout() {
               {items.map((item) => {
                 const product = shopProducts.find((entry) => entry.slug === item.productSlug);
                 if (!product) return null;
-                return <div key={item.id} className="flex items-center gap-3"><div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-background"><Image src={product.image} alt={product.imageAlt} fill sizes="56px" className="object-cover" /></div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{product.name}</p><p className="mt-1 text-xs text-black/50">{item.displayName} · {product.categoryKey === "tree" ? treeOptions.find((tree) => tree.id === item.treeType)?.label : bannerTemplates.find((template) => template.id === item.bannerTemplate)?.title}</p></div><p className="shrink-0 text-xs font-bold">{formatShopToman(product.price)}</p></div>;
+                return <div key={item.id} className="flex items-center gap-3"><div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-background"><Image src={product.image} alt={product.imageAlt} fill sizes="56px" className="object-cover" /></div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{product.name}</p><p className="mt-1 text-xs text-black/50">{item.displayName} · {product.categoryKey === "tree" ? getTreeOption(item.treeType)?.label : bannerTemplates.find((template) => template.id === item.bannerTemplate)?.title}</p></div><p className="shrink-0 text-xs font-bold">{formatShopToman(product.price)}</p></div>;
               })}
             </div>
             <div className="mt-5 flex justify-between border-t border-black/10 pt-4"><span className="text-sm text-black/55">مبلغ کل</span><strong>{formatShopToman(total)} تومان</strong></div>

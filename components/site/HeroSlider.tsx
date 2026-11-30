@@ -17,33 +17,23 @@ const slides = [
   },
   {
     category: "آموزش",
-    title: "فرصت یادگیری، آینده‌ای روشن‌تر",
+    title: "خوابگاه شبانه‌روزی ایراندخت",
     description:
-      "با پویش دبیرستان دخترانه ایراندخت، از آموزش و تهیه نوشت‌افزار برای دانش‌آموزان ۲۰ آبادی حمایت کنید.",
+      "با پویش خوابگاه شبانه‌روزی ایراندخت، برای فراهم‌شدن فضای امن و مناسب ادامه تحصیل دختران همراه شوید.",
     image: "/img/donate-school.jpg",
-    alt: "فضای آموزشی برای کمپین دبیرستان دخترانه ایراندخت",
+    alt: "فضای آموزشی برای کمپین خوابگاه شبانه‌روزی ایراندخت",
     href: "/campaigns/school",
-    action: "حمایت از آموزش",
+    action: "حمایت از خوابگاه",
   },
   {
-    category: "سلامت و رفاه",
-    title: "همراه خانواده‌ها در روزهای دشوار",
+    category: "آموزش و پشتیبانی",
+    title: "تهیه ۳۰۰۰ بسته نوشت‌افزار",
     description:
-      "پشتیبانی از نیازهای ضروری، با توجه به شرایط هر جامعه و حفظ کرامت خانواده‌ها دنبال می‌شود.",
-    image: "/img/helping-hand.webp",
-    alt: "دست‌هایی در کنار هم برای پشتیبانی از خانواده‌ها",
-    href: "/programs",
-    action: "آشنایی با برنامه‌ها",
-  },
-  {
-    category: "همراهی و مشارکت",
-    title: "با هم، قدمی برای تغییر برمی‌داریم",
-    description:
-      "زمان، دانش و همراهی مالی شما می‌تواند بخشی از مسیر حمایت از جوامع کم‌برخوردار باشد.",
-    image: "/img/banner-hands.jpg",
-    alt: "دستانی در کنار هم برای همراهی و مشارکت",
-    href: "/donate",
-    action: "مشارکت در همیاری",
+      "با پویش تهیه ۳۰۰۰ بسته نوشت‌افزار، گامی برای پشتیبانی از مسیر تحصیل دانش‌آموزان مناطق هدف بردارید.",
+    image: "/img/writeware.jpg",
+    alt: "دفترها و نوشت‌افزار برای بسته‌های آموزشی دانش‌آموزان",
+    href: "/campaigns/stationery",
+    action: "مشاهده کمپین",
   },
 ];
 
@@ -54,7 +44,11 @@ export default function HeroSlider() {
   const activeSlide = slides[activeIndex];
 
   useEffect(() => {
-    if (isPaused || hasFocus || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      isPaused ||
+      hasFocus ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
@@ -66,18 +60,25 @@ export default function HeroSlider() {
   }, [hasFocus, isPaused]);
 
   function moveSlide(direction: number) {
-    setActiveIndex((currentIndex) => (currentIndex + direction + slides.length) % slides.length);
+    setActiveIndex(
+      (currentIndex) =>
+        (currentIndex + direction + slides.length) % slides.length,
+    );
   }
 
   return (
-    <section className="px-5 py-3 sm:px-10 sm:py-5 lg:px-20" aria-label="روایت‌های هموند">
+    <section
+      className="px-5 py-3 sm:px-10 sm:py-5 lg:px-20"
+      aria-label="روایت‌های هموند"
+    >
       <div
         dir="rtl"
         className="relative flex min-h-130 w-full flex-col justify-end overflow-hidden rounded-4xl p-5 sm:min-h-145 sm:p-8 lg:min-h-155 lg:p-12"
         aria-roledescription="carousel"
         onFocus={() => setHasFocus(true)}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setHasFocus(false);
         }}
       >
         <Image
@@ -89,7 +90,7 @@ export default function HeroSlider() {
           className="absolute inset-0 object-cover object-center"
           alt={activeSlide.alt}
         />
-        <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/30 to-black/5" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/50 to-black/5" />
 
         <div className="relative z-10 max-w-3xl pb-24 text-white sm:pb-28">
           <p className="mb-4 w-fit rounded-full bg-white px-4 py-2 text-xs font-bold text-primary sm:text-sm">
@@ -148,7 +149,7 @@ export default function HeroSlider() {
             </button>
           </div>
         </div>
-          <span className="sr-only" aria-live="off">
+        <span className="sr-only" aria-live="off">
           اسلاید {activeIndex + 1} از {slides.length}: {activeSlide.title}
         </span>
       </div>

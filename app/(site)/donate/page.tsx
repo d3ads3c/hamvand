@@ -18,7 +18,7 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
   const { campaign } = await searchParams;
   const selectedCampaign = campaign ? getCampaign(campaign) : undefined;
   const campaignName = selectedCampaign?.title ?? "حمایت عمومی از برنامه‌های هموند";
-  const selectedProgress = selectedCampaign ? getCampaignProgress(selectedCampaign) : undefined;
+  const selectedProgress = selectedCampaign ? getCampaignProgress(selectedCampaign) : 0;
   const image = selectedCampaign?.image ?? "/img/charity-donate.png";
 
   return (
@@ -34,10 +34,18 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
               <p className="text-sm font-bold text-primary">{selectedCampaign.status}</p>
               <h2 className="mt-2 text-2xl font-black">{selectedCampaign.title}</h2>
               <p className="mt-3 leading-7 text-black/70">{selectedCampaign.description}</p>
-              <div className="mt-5 flex justify-between text-sm"><span>پیشرفت نمونه</span><strong>{selectedProgress}٪</strong></div>
-              <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label="پیشرفت نمونه کمپین" aria-valuemin={0} aria-valuemax={100} aria-valuenow={selectedProgress}><div className="h-full rounded-full bg-primary" style={{ width: `${selectedProgress}%` }} /></div>
-              <p className="mt-3 text-sm text-black/60">{formatToman(selectedCampaign.raisedAmount)} از {formatToman(selectedCampaign.targetAmount)} تومان</p>
-              <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-950">این ارقام نمونه نمایشی‌اند و تا اتصال به سامانه مالی، آمار زنده محسوب نمی‌شوند.</p>
+              {selectedCampaign.targetAmount > 0 ? (
+                <>
+                  <div className="mt-5 flex justify-between text-sm"><span>پیشرفت نمونه</span><strong>{selectedProgress}٪</strong></div>
+                  <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label="پیشرفت نمونه کمپین" aria-valuemin={0} aria-valuemax={100} aria-valuenow={selectedProgress}><div className="h-full rounded-full bg-primary" style={{ width: `${selectedProgress}%` }} /></div>
+                  <p className="mt-3 text-sm text-black/60">{formatToman(selectedCampaign.raisedAmount)} از {formatToman(selectedCampaign.targetAmount)} تومان</p>
+                  <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-950">این ارقام نمونه نمایشی‌اند و تا اتصال به سامانه مالی، آمار زنده محسوب نمی‌شوند.</p>
+                </>
+              ) : (
+                <p className="mt-5 rounded-xl bg-primary/5 p-4 text-sm leading-7 text-black/65">
+                  اطلاعات مالی این کمپین پس از تأیید منتشر می‌شود.
+                </p>
+              )}
               <Link href={`/campaigns/${selectedCampaign.slug}`} className="mt-5 inline-flex rounded-full bg-primary/10 px-5 py-3 text-sm font-bold text-primary">مشاهده جزئیات و خبرهای کمپین</Link>
             </section>
           )}

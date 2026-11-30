@@ -30,9 +30,17 @@ export default function PwaCampaignsPage() {
                 <div className="p-5 sm:p-6">
                   <h2 className="text-xl font-black">{campaign.title}</h2>
                   <p className="mt-3 line-clamp-2 text-sm leading-7 text-black/65">{campaign.description}</p>
-                  <div className="mt-5 flex justify-between text-xs"><span>پیشرفت نمونه</span><span>{progress}٪</span></div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label={`پیشرفت نمونه ${campaign.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} /></div>
-                  <p className="mt-2 text-xs text-black/55">{formatToman(campaign.raisedAmount)} از {formatToman(campaign.targetAmount)} تومان</p>
+                  {campaign.targetAmount > 0 ? (
+                    <>
+                      <div className="mt-5 flex justify-between text-xs"><span>پیشرفت نمونه</span><span>{progress}٪</span></div>
+                      <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label={`پیشرفت نمونه ${campaign.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} /></div>
+                      <p className="mt-2 text-xs text-black/55">{formatToman(campaign.raisedAmount)} از {formatToman(campaign.targetAmount)} تومان</p>
+                    </>
+                  ) : (
+                    <p className="mt-5 rounded-xl bg-primary/5 px-4 py-3 text-sm text-black/65">
+                      اطلاعات مالی کمپین پس از تأیید منتشر می‌شود.
+                    </p>
+                  )}
                   <Link href={`/campaigns/${campaign.slug}`} className="mt-5 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-bold text-white">جزئیات کمپین</Link>
                 </div>
               </article>

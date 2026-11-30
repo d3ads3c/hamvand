@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { bannerTemplates, formatShopToman, shopProducts, treeOptions } from "@/lib/shop";
+import { bannerTemplates, formatShopToman, getTreeOption, shopProducts } from "@/lib/shop";
 import { shopCartStorageKey, type ShopCartItem } from "@/lib/shop-cart";
 
 function displayDate(isoDate?: string) {
@@ -66,7 +66,7 @@ export default function ShopCart() {
                     <div className="flex min-w-0 flex-col justify-center">
                       <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold text-primary">{product.category}</p><h2 className="mt-1 font-black">{product.name}</h2></div><button type="button" onClick={() => removeItem(item.id)} className="shrink-0 text-xs font-bold text-black/45 underline underline-offset-4 hover:text-red-700">حذف</button></div>
                       <p className="mt-3 text-sm text-black/60">{product.categoryKey === "tree" ? "نام روی گواهی:" : "نام روی بنر:"} <strong className="text-black">{item.displayName}</strong></p>
-                      {product.categoryKey === "tree" && <p className="mt-1 text-sm text-black/60">نوع نهال: <strong className="text-black">{treeOptions.find((tree) => tree.id === item.treeType)?.label ?? "—"}</strong></p>}
+                      {product.categoryKey === "tree" && <p className="mt-1 text-sm text-black/60">نوع نهال: <strong className="text-black">{getTreeOption(item.treeType)?.label ?? "—"}</strong></p>}
                       {product.categoryKey === "banner" && <>
                         <p className="mt-1 text-sm text-black/60">قالب بنر: <strong className="text-black">{bannerTemplates.find((template) => template.id === item.bannerTemplate)?.title ?? "—"}</strong></p>
                         <p className="mt-1 text-sm text-black/60">گیرنده: <strong dir="ltr" className="text-black">{item.recipientPhone ?? "—"}</strong></p>

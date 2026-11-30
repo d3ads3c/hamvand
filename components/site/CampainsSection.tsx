@@ -1,15 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import { campaigns } from "@/lib/campaigns";
 
 export default function CampainsSection() {
   return (
-    <section className="px-5 pt-10 sm:px-10 sm:pt-14 lg:px-20 lg:pt-18">
+    <section
+      aria-labelledby="home-campaigns-heading"
+      className="px-5 pt-10 sm:px-10 sm:pt-14 lg:px-20 lg:pt-18"
+    >
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-10">
         <div className="w-full md:w-1/2">
-          <div className="bg-white w-fit text-primary text-sm font-bold rounded-full py-2 px-5">
-            <h1>کمپین های هموند</h1>
-          </div>
-          <h2 className="mt-5 text-3xl font-black leading-tight sm:mt-7 sm:text-4xl lg:mt-8 lg:text-5xl">
+          <p className="w-fit rounded-full bg-white px-5 py-2 text-sm font-bold text-primary">
+            کمپین‌های هموند
+          </p>
+          <h2
+            id="home-campaigns-heading"
+            className="mt-5 text-3xl font-black leading-tight sm:mt-7 sm:text-4xl lg:mt-8 lg:text-5xl"
+          >
             حمایت شما
             <br /> زندگی را معنا می دهد
           </h2>
@@ -22,64 +29,45 @@ export default function CampainsSection() {
           </p>
         </div>
       </div>
-      <div className="my-10 space-y-5">
-        <div className="flex flex-col gap-5 rounded-3xl bg-white p-4 sm:p-5 lg:flex-row lg:items-center lg:gap-6">
-          <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl lg:aspect-auto lg:h-70 lg:w-1/2">
-            <Image
-              src={"/img/donate-tree.jpeg"}
-              fill
-              className="object-center object-cover"
-              alt="اهدای درخت به بلوچستان"
-            />
-          </div>
-          <div className="w-full space-y-5 lg:w-1/2 lg:space-y-12">
-            <h2 className="text-xl font-bold leading-snug sm:text-2xl">
-              پویش هر خانه بلوچ یک نهال میوه
-            </h2>
-            <p className="text-sm leading-7 sm:pl-0 lg:pl-20">
-              با خرید هزینه کاشت یک نهال درخت میوه در خانه یک روستایی هم وطن،
-              قدمی برای داشتن خانه ای بزرگتر و توانمند کردن خانواده بر میداریم.
-              این درخت به نام و یاد شما یا عزیزتان و یا به مناسب های موردعلاقه
-              تان کاشته خواهد شد و سند آن برایتان ارسال می شود و می توانید
-              سالانه شاهد رشد آن باشید. 
-            </p>
-            <div className="mt-2 lg:mt-10">
+      <div className="my-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {campaigns.map((campaign) => (
+          <article
+            key={campaign.slug}
+            className="flex flex-col overflow-hidden rounded-3xl border border-black/5 bg-white  transition-shadow "
+          >
+            <Link
+              href={`/campaigns/${campaign.slug}`}
+              className="group relative block aspect-4/3 overflow-hidden"
+              aria-label={`مشاهده کمپین ${campaign.title}`}
+            >
+              <Image
+                src={campaign.image}
+                alt={campaign.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </Link>
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+              <p className="w-fit rounded-full bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary">
+                {campaign.status}
+              </p>
+              <h3 className="mt-4 text-xl font-black leading-8">
+                {campaign.title}
+              </h3>
+              <p className="mt-3 flex-1 text-sm leading-7 text-black/65">
+                {campaign.description}
+              </p>
               <Link
-                href="/campaigns/tree"
-                className="bg-primary text-white py-3 px-8 rounded-full shadow-xl shadow-primary/40"
+                href={`/campaigns/${campaign.slug}`}
+                className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                شروع حمایت
+                مشاهده جزئیات کمپین
+                <span aria-hidden="true">←</span>
               </Link>
             </div>
-          </div>
-        </div>
-        <div className="flex flex-col gap-5 rounded-3xl bg-white p-4 sm:p-5 lg:flex-row lg:items-center lg:gap-6">
-          <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl lg:aspect-auto lg:h-70 lg:w-1/2">
-            <Image
-              src={"/img/donate-school.jpg"}
-              fill
-              className="object-center object-cover"
-              alt="اهدای درخت به بلوچستان"
-            />
-          </div>
-          <div className="w-full space-y-5 lg:w-1/2 lg:space-y-12">
-            <h2 className="text-xl font-bold leading-snug sm:text-2xl">
-              دبیرستان دخترانه ایراندخت
-            </h2>
-            <p className="text-sm leading-7 sm:pl-0 lg:pl-20">
-              تاسیس دبیرستان شبانه روزی و تهیه نوشت افزار دانش آموزان 20 پارچه
-              آبادی برای سال تحصیلی 1405-1406
-            </p>
-            <div className="mt-2 lg:mt-10">
-              <Link
-                href="/campaigns/school"
-                className="bg-primary text-white py-3 px-8 rounded-full shadow-xl shadow-primary/40"
-              >
-                شروع حمایت
-              </Link>
-            </div>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );

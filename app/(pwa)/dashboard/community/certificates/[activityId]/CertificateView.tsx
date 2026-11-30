@@ -123,7 +123,7 @@ export default function CertificateView({ activityId }: { activityId: string }) 
       {status === "checking" ? (
         <p role="status" className="mt-24 text-sm text-black/50">در حال بررسی گواهی…</p>
       ) : status === "invalid" ? (
-        <section className="mt-10 w-full max-w-lg rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-black/5 sm:p-10">
+        <section className="mt-10 w-full max-w-lg rounded-3xl bg-white p-8 text-center  ring-1 ring-black/5 sm:p-10">
           <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-amber-50 text-xl font-black text-amber-700" aria-hidden="true">!</span>
           <h1 className="mt-5 text-xl font-black">گواهی در دسترس نیست</h1>
           <p className="mt-3 text-sm leading-7 text-black/60">این فعالیت هنوز در این مرورگر تکمیل نشده یا شناسه گواهی معتبر نیست. پس از تکمیل یک مأموریت، گواهی آن از باشگاه همراهان در دسترس خواهد بود.</p>

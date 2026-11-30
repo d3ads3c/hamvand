@@ -12,13 +12,24 @@ export type ShopProduct = {
 };
 
 export const treeOptions = [
-  { id: "apple", label: "سیب" },
-  { id: "mango", label: "انبه" },
+  { id: "jujube", label: "کنار" },
   { id: "olive", label: "زیتون" },
-  { id: "banana", label: "موز" },
+  { id: "mango", label: "انبه" },
+  { id: "chakko", label: "چیکو" },
 ] as const;
 
 export type TreeOptionId = (typeof treeOptions)[number]["id"];
+
+const legacyTreeOptionIds: Record<string, TreeOptionId> = {
+  apple: "jujube",
+  banana: "chakko",
+};
+
+export function getTreeOption(id?: string) {
+  if (!id) return undefined;
+  const resolvedId = legacyTreeOptionIds[id] ?? id;
+  return treeOptions.find((tree) => tree.id === resolvedId);
+}
 
 export const bannerTemplates = [
   { id: "birthday", title: "تولد", message: "زادروزت مبارک! حضورت، جهان را زیباتر می‌کند.", tone: "bg-rose-50 text-rose-700" },

@@ -65,19 +65,19 @@ export const campaigns: Campaign[] = [
   },
   {
     slug: "school",
-    title: "دبیرستان دخترانه ایراندخت",
+    title: "خوابگاه شبانه‌روزی ایراندخت",
     status: "حمایت آموزشی",
-    description: "پشتیبانی از تاسیس دبیرستان شبانه‌روزی و تامین نوشت‌افزار دانش‌آموزان ۲۰ آبادی برای سال تحصیلی ۱۴۰۵–۱۴۰۶.",
-    detail: "کمپین ایراندخت با هدف گسترش دسترسی دختران به آموزش و پشتیبانی از نیازهای تحصیلی دانش‌آموزان شکل گرفته است. حمایت‌ها برای کمک به تاسیس دبیرستان شبانه‌روزی و تهیه نوشت‌افزار دانش‌آموزان ۲۰ آبادی برنامه‌ریزی شده‌اند. پیشرفت اجرایی و مالی باید با گزارش‌های تاییدشده کانون به‌روزرسانی شود.",
+    description: "پشتیبانی از ایجاد فضای امن و مناسب برای ادامه تحصیل دختران در خوابگاه شبانه‌روزی ایراندخت.",
+    detail: "این کمپین با هدف کمک به تأسیس خوابگاه شبانه‌روزی ایراندخت و گسترش دسترسی دختران به آموزش شکل گرفته است. گزارش‌های اجرایی و مالی پس از تأیید کانون منتشر می‌شوند.",
     image: "/img/donate-school.jpg",
-    alt: "فضای آموزشی برای کمپین دبیرستان دخترانه ایراندخت",
+    alt: "فضای آموزشی برای کمپین خوابگاه شبانه‌روزی ایراندخت",
     targetAmount: 250000000,
     raisedAmount: 92500000,
     donorCount: 5,
     averageMonthlySupport: 18000000,
     updates: [
-      { date: "۱۴۰۵/۰۶/۲۰", title: "هدف آموزشی کمپین", description: "هدف کمپین پشتیبانی از آموزش دانش‌آموزان در ۲۰ آبادی و برنامه‌ریزی برای دبیرستان شبانه‌روزی است." },
-      { date: "۱۴۰۵/۰۶/۰۱", title: "آغاز دوره حمایت", description: "این صفحه برای انتشار خبرها و گزارش‌های تاییدشده کمپین در نظر گرفته شده است. آمار فعلی صرفا داده نمونه نمایشی است." },
+      { date: "۱۴۰۵/۰۶/۲۰", title: "هدف آموزشی کمپین", description: "کمپین برای کمک به ایجاد خوابگاه شبانه‌روزی ایراندخت و فراهم‌کردن فضای مناسب ادامه تحصیل دختران شکل گرفته است." },
+      { date: "۱۴۰۵/۰۶/۰۱", title: "آغاز دوره حمایت", description: "گزارش‌های اجرایی و مالی کمپین پس از تأیید کانون در این بخش منتشر می‌شوند." },
     ],
     topSupporters: [
       { name: "همراه نیکوکار ۱", amount: 10000000 },
@@ -92,6 +92,22 @@ export const campaigns: Campaign[] = [
       { id: "school-donor-5", name: null, amount: 400000, date: "2026-10-09" },
     ],
   },
+  {
+    slug: "stationery",
+    title: "تهیه ۳۰۰۰ بسته نوشت‌افزار",
+    status: "در حال آماده‌سازی اطلاعات مالی",
+    description: "تهیه ۳۰۰۰ بسته نوشت‌افزار برای پشتیبانی از مسیر تحصیل دانش‌آموزان در مناطق هدف.",
+    detail: "این کمپین با هدف تهیه ۳۰۰۰ بسته نوشت‌افزار برای دانش‌آموزان مناطق هدف شکل گرفته است. جزئیات بودجه و گزارش اجرایی پس از تأیید کانون منتشر می‌شود.",
+    image: "/img/writeware.jpg",
+    alt: "دفترها و نوشت‌افزار برای بسته‌های آموزشی دانش‌آموزان",
+    targetAmount: 0,
+    raisedAmount: 0,
+    donorCount: 0,
+    averageMonthlySupport: 0,
+    updates: [],
+    topSupporters: [],
+    donors: [],
+  },
 ];
 
 export function getCampaign(slug: string) {
@@ -99,12 +115,15 @@ export function getCampaign(slug: string) {
 }
 
 export function getCampaignProgress(campaign: Campaign) {
+  if (campaign.targetAmount <= 0) return 0;
   return Math.min(100, Math.round((campaign.raisedAmount / campaign.targetAmount) * 100));
 }
 
 export function getCampaignEta(campaign: Campaign) {
   const remaining = Math.max(0, campaign.targetAmount - campaign.raisedAmount);
-  return remaining === 0 ? 0 : Math.ceil(remaining / campaign.averageMonthlySupport);
+  return remaining === 0 || campaign.averageMonthlySupport <= 0
+    ? 0
+    : Math.ceil(remaining / campaign.averageMonthlySupport);
 }
 
 export function formatToman(amount: number) {

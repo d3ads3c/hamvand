@@ -49,10 +49,10 @@ export default function NonCashContributionForm() {
         <fieldset className="md:col-span-2">
           <legend className="text-sm font-bold">نوع همراهی</legend>
           <div className="mt-2 inline-flex rounded-full bg-background p-1">
-            <button type="button" aria-pressed={kind === "goods"} onClick={() => setKind("goods")} className={`min-h-10 rounded-full px-5 text-sm font-bold transition-colors ${kind === "goods" ? "bg-primary text-white shadow-sm" : "text-black/60 hover:text-primary"}`}>
+            <button type="button" aria-pressed={kind === "goods"} onClick={() => setKind("goods")} className={`min-h-10 rounded-full px-5 text-sm font-bold transition-colors ${kind === "goods" ? "bg-primary text-white " : "text-black/60 hover:text-primary"}`}>
               اهدای کالا
             </button>
-            <button type="button" aria-pressed={kind === "skill"} onClick={() => setKind("skill")} className={`min-h-10 rounded-full px-5 text-sm font-bold transition-colors ${kind === "skill" ? "bg-primary text-white shadow-sm" : "text-black/60 hover:text-primary"}`}>
+            <button type="button" aria-pressed={kind === "skill"} onClick={() => setKind("skill")} className={`min-h-10 rounded-full px-5 text-sm font-bold transition-colors ${kind === "skill" ? "bg-primary text-white " : "text-black/60 hover:text-primary"}`}>
               ارائه تخصص
             </button>
           </div>

@@ -73,7 +73,7 @@ export default function PwaDonatePage() {
         </header>
 
         {stage === "complete" ? (
-          <section aria-live="polite" className="mt-8 rounded-3xl bg-white p-7 text-center shadow-sm sm:p-10">
+          <section aria-live="polite" className="mt-8 rounded-3xl bg-white p-7 text-center  sm:p-10">
             <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary/10 text-3xl text-primary" aria-hidden="true">✓</div>
             <p className="mt-5 text-sm font-bold text-primary">نمونه با موفقیت ثبت شد</p>
             <h2 className="mt-2 text-2xl font-black">از همراهی شما سپاسگزاریم</h2>
@@ -117,13 +117,13 @@ export default function PwaDonatePage() {
             <div className="mb-3 flex items-center justify-between gap-3">
               <h2 className="text-lg font-black">انتخاب کمپین نمونه · {selectedWorkgroup.name}</h2>
               <div className="flex items-center gap-2">
-                <button type="button" aria-label="کمپین قبلی" onClick={() => moveCampaign(-1)} disabled={selectedWorkgroup.campaigns.length < 2} className="touch-manipulation flex size-11 items-center justify-center rounded-full bg-white text-lg font-bold text-primary shadow-sm disabled:opacity-40">‹</button>
+                <button type="button" aria-label="کمپین قبلی" onClick={() => moveCampaign(-1)} disabled={selectedWorkgroup.campaigns.length < 2} className="touch-manipulation flex size-11 items-center justify-center rounded-full bg-white text-lg font-bold text-primary  disabled:opacity-40">‹</button>
                 <span className="min-w-12 text-center text-xs text-black/55">{formatToman(campaignIndex + 1)} / {formatToman(selectedWorkgroup.campaigns.length)}</span>
-                <button type="button" aria-label="کمپین بعدی" onClick={() => moveCampaign(1)} disabled={selectedWorkgroup.campaigns.length < 2} className="touch-manipulation flex size-11 items-center justify-center rounded-full bg-white text-lg font-bold text-primary shadow-sm disabled:opacity-40">›</button>
+                <button type="button" aria-label="کمپین بعدی" onClick={() => moveCampaign(1)} disabled={selectedWorkgroup.campaigns.length < 2} className="touch-manipulation flex size-11 items-center justify-center rounded-full bg-white text-lg font-bold text-primary  disabled:opacity-40">›</button>
               </div>
             </div>
             {selectedCampaign && (
-              <article key={selectedCampaign.slug} onTouchStart={(event) => { touchStartX.current = event.touches[0].clientX; }} onTouchEnd={handleTouchEnd} className="overflow-hidden rounded-2xl bg-white shadow-sm" aria-live="polite">
+              <article key={selectedCampaign.slug} onTouchStart={(event) => { touchStartX.current = event.touches[0].clientX; }} onTouchEnd={handleTouchEnd} className="overflow-hidden rounded-2xl bg-white " aria-live="polite">
                 <div className="relative h-48 sm:h-60">
                   <Image src={selectedCampaign.image} alt={selectedCampaign.alt} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" priority />
                   <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-primary">{selectedCampaign.status}</span>

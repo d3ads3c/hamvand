@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { bannerTemplates, formatShopToman, shopProducts, treeOptions } from "@/lib/shop";
+import { bannerTemplates, formatShopToman, getTreeOption, shopProducts } from "@/lib/shop";
 import { shopOrderStorageKey, type ShopOrder } from "@/lib/shop-cart";
 
 function displayDate(isoDate?: string) {
@@ -65,7 +65,7 @@ export default function ShopOrderSuccess() {
               <article key={item.id} className="flex items-center gap-3 rounded-xl border border-black/5 p-3">
                 <div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-background"><Image src={product.image} alt={product.imageAlt} fill sizes="56px" className="object-cover" /></div>
                 <div className="min-w-0 flex-1"><h2 className="text-sm font-bold">{product.name}</h2><p className="mt-1 text-xs text-black/50">{product.categoryKey === "tree" ? "نام روی گواهی:" : "نام روی بنر:"} {item.displayName}</p>
-                  {product.categoryKey === "tree" && <p className="mt-1 text-xs text-black/50">نوع نهال: {treeOptions.find((tree) => tree.id === item.treeType)?.label}</p>}
+                  {product.categoryKey === "tree" && <p className="mt-1 text-xs text-black/50">نوع نهال: {getTreeOption(item.treeType)?.label ?? "—"}</p>}
                   {product.categoryKey === "banner" && <>
                     <p className="mt-1 text-xs text-black/50">قالب: {bannerTemplates.find((template) => template.id === item.bannerTemplate)?.title}</p>
                     <p className="mt-1 text-xs text-black/50">گیرنده: <span dir="ltr">{item.recipientPhone}</span></p>
