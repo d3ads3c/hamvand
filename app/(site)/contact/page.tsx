@@ -19,7 +19,7 @@ export default function ContactPage() {
           <p className="text-sm font-bold text-white/70">کانون همیاری و نیکوکاری</p>
           <h2 className="mt-3 text-3xl font-black">هموند</h2>
           <p className="mt-5 leading-8 text-white/85">پرسش شما می‌تواند درباره حمایت از آموزش، کمپین کاشت نهال، نیازهای جوامع محلی یا شیوه‌های مشارکت باشد. موضوع پیام را در فرم بنویسید تا مسیر پیگیری روشن باشد.</p>
-          <div className="mt-8 border-t border-white/20 pt-6"><p className="font-bold">ارتباط ایمیلی</p><p className="mt-2 text-sm leading-7 text-white/75">برای فعال شدن ارسال از این فرم، ایمیل رسمی کانون را در متغیر محیطی <span dir="ltr">NEXT_PUBLIC_CONTACT_EMAIL</span> تنظیم کنید.</p></div>
+          <div className="mt-8 border-t border-white/20 pt-6"><p className="font-bold">پیگیری پیام</p><p className="mt-2 text-sm leading-7 text-white/75">پیام شما برای پیگیری در سامانه کانون ثبت می‌شود و کد پیگیری در اختیار شما قرار می‌گیرد.</p></div>
         </aside>
       </div>
     </main>

@@ -81,7 +81,7 @@ export default function ProductDetails({ product, initialTreeType }: { product: 
         <Link href="/shop" className="text-sm font-bold text-primary">← بازگشت به فروشگاه</Link>
         <div className="mt-6 grid rounded-3xl border border-black/5 bg-white lg:grid-cols-2">
           <div className="relative min-h-72 overflow-hidden rounded-t-3xl bg-background sm:min-h-96 lg:rounded-r-3xl lg:rounded-t-none">
-            <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
+            <Image src={product.image} alt={product.imageAlt} fill unoptimized sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
           </div>
           <div className="p-6 sm:p-9">
             <p className="text-sm font-bold text-primary">{product.category}</p>
@@ -132,7 +132,7 @@ export default function ProductDetails({ product, initialTreeType }: { product: 
                   <div>
                     <label htmlFor="recipient-phone" className="block text-sm font-bold">شماره موبایل گیرنده</label>
                     <input id="recipient-phone" type="tel" inputMode="numeric" autoComplete="tel" dir="ltr" value={recipientPhone} onChange={(event) => { setRecipientPhone(event.target.value); setNotice(""); }} maxLength={16} placeholder="09123456789" className="mt-2 min-h-12 w-full rounded-xl border border-black/15 bg-background px-4 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary/40" />
-                    <p className="mt-1 text-xs text-black/45">برای ارسال آزمایشی پیام بنر به گیرنده</p>
+                    <p className="mt-1 text-xs text-black/45">شماره همراه گیرنده برای زمان‌بندی ارسال استفاده می‌شود.</p>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -164,7 +164,6 @@ export default function ProductDetails({ product, initialTreeType }: { product: 
               ) : (
                 <button type="submit" className="mt-3 min-h-12 w-full rounded-full bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90">افزودن به سبد خرید</button>
               )}
-              <p className="mt-3 text-[11px] leading-5 text-black/40">ثبت سفارش آزمایشی است؛ هنوز پرداخت واقعی یا زمان‌بندی اجرایی انجام نمی‌شود.</p>
             </form>
           </div>
         </div>

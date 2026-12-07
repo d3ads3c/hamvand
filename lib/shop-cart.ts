@@ -1,5 +1,5 @@
-export const shopCartStorageKey = "hamvand-demo-shop-cart";
-export const shopOrderStorageKey = "hamvand-demo-shop-order";
+export const shopCartStorageKey = "hamvand-shop-cart";
+export const shopOrderStorageKey = "hamvand-shop-order";
 
 export type ShopCartItem = {
   id: string;
@@ -20,3 +20,22 @@ export type ShopOrder = {
   createdAt: string;
   items: ShopCartItem[];
 };
+
+export function getStoredShopCart(): ShopCartItem[] {
+  try {
+    const stored = window.localStorage.getItem(shopCartStorageKey);
+    const parsed: unknown = stored ? JSON.parse(stored) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((item): item is ShopCartItem => (
+        typeof item === "object"
+        && item !== null
+        && "id" in item
+        && typeof item.id === "string"
+        && "productSlug" in item
+        && typeof item.productSlug === "string"
+      ))
+      : [];
+  } catch {
+    return [];
+  }
+}

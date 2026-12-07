@@ -12,29 +12,39 @@ const contributionOptions: Record<ContributionKind, string[]> = {
 export default function NonCashContributionForm() {
   const [kind, setKind] = useState<ContributionKind>("goods");
   const [notice, setNotice] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
-    if (!contactEmail) {
-      setNotice("ثبت پیشنهاد هنوز فعال نیست؛ برای دریافت فرم باید ایمیل رسمی کانون در تنظیمات وب‌سایت ثبت شود.");
-      return;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setIsSubmitting(true);
+    setNotice("");
+    try {
+      const response = await fetch("/api/v1/public/noncash-submissions", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          kind,
+          category: formData.get("category"),
+          name: formData.get("name"),
+          phone: formData.get("phone"),
+          location: formData.get("location"),
+          details: formData.get("details"),
+          availability: formData.get("availability"),
+        }),
+      });
+      const result = await response.json() as { data?: { id: string }; error?: { message?: string } };
+      if (!response.ok || !result.data) {
+        throw new Error(result.error?.message || "ثبت پیشنهاد انجام نشد.");
+      }
+      form.reset();
+      setNotice(`پیشنهاد شما ثبت شد. کد پیگیری: ${result.data.id}`);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "ثبت پیشنهاد انجام نشد.");
+    } finally {
+      setIsSubmitting(false);
     }
-
-    const formData = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(`پیشنهاد همراهی غیرنقدی: ${formData.get("name")}`);
-    const body = encodeURIComponent([
-      `نوع همراهی: ${kind === "goods" ? "اهدای کالا" : "ارائه تخصص"}`,
-      `زمینه: ${formData.get("category")}`,
-      `نام: ${formData.get("name")}`,
-      `شماره تماس: ${formData.get("phone")}`,
-      `شهر یا منطقه: ${formData.get("location") || "ذکر نشده"}`,
-      `شرح پیشنهاد: ${formData.get("details")}`,
-      `مقدار یا زمان در دسترس: ${formData.get("availability") || "ذکر نشده"}`,
-    ].join("\n"));
-
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
-    setNotice("پیش‌نویس پیام آماده شد؛ برای ارسال، آن را در برنامه ایمیل خود تأیید کنید.");
   }
 
   return (
@@ -85,11 +95,11 @@ export default function NonCashContributionForm() {
         </label>
 
         <div className="md:col-span-2">
-          <button type="submit" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto">
-            آماده‌سازی پیشنهاد همراهی
+          <button type="submit" disabled={isSubmitting} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60 sm:w-auto">
+          {isSubmitting ? "در حال ارسال..." : "ثبت پیشنهاد همراهی"}
           </button>
-          <p className="mt-3 text-xs leading-6 text-black/50">با ثبت این فرم، برنامه ایمیل شما برای بازبینی پیام باز می‌شود؛ اطلاعات تا زمان ارسال ایمیل ذخیره یا ارسال نمی‌شود.</p>
-          <p aria-live="polite" className="mt-2 min-h-5 text-sm leading-6 text-primary">{notice}</p>
+          <p className="mt-3 text-xs leading-6 text-black/50">اطلاعات شما برای پیگیری و هماهنگی در کانون ثبت می‌شود.</p>
+          <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm leading-6 text-primary">{notice}</p>
         </div>
       </form>
     </section>

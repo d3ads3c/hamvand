@@ -3,49 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { HomeSlide } from "@/lib/server/site-data";
 
-const slides = [
-  {
-    category: "محیط زیست و معیشت پایدار",
-    title: "هر خانه بلوچ، یک نهال میوه",
-    description:
-      "با تهیه نهال میوه در برنامه کاشت محلی همراه شوید؛ قدمی برای طبیعت زنده‌تر و آینده‌ای پایدارتر.",
-    image: "/img/donate-tree.jpeg",
-    alt: "نهال میوه برای کمپین هر خانه بلوچ یک نهال میوه",
-    href: "/campaigns/tree",
-    action: "مشاهده پویش",
-  },
-  {
-    category: "آموزش",
-    title: "خوابگاه شبانه‌روزی ایراندخت",
-    description:
-      "با پویش خوابگاه شبانه‌روزی ایراندخت، برای فراهم‌شدن فضای امن و مناسب ادامه تحصیل دختران همراه شوید.",
-    image: "/img/donate-school.jpg",
-    alt: "فضای آموزشی برای کمپین خوابگاه شبانه‌روزی ایراندخت",
-    href: "/campaigns/school",
-    action: "حمایت از خوابگاه",
-  },
-  {
-    category: "آموزش و پشتیبانی",
-    title: "تهیه ۳۰۰۰ بسته نوشت‌افزار",
-    description:
-      "با پویش تهیه ۳۰۰۰ بسته نوشت‌افزار، گامی برای پشتیبانی از مسیر تحصیل دانش‌آموزان مناطق هدف بردارید.",
-    image: "/img/writeware.jpg",
-    alt: "دفترها و نوشت‌افزار برای بسته‌های آموزشی دانش‌آموزان",
-    href: "/campaigns/stationery",
-    action: "مشاهده کمپین",
-  },
-];
-
-export default function HeroSlider() {
+export default function HeroSlider({ slides }: { slides: HomeSlide[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
-  const activeSlide = slides[activeIndex];
 
   useEffect(() => {
     if (
-      isPaused ||
+      slides.length < 2 ||
       hasFocus ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
@@ -57,7 +23,12 @@ export default function HeroSlider() {
     }, 6500);
 
     return () => window.clearInterval(intervalId);
-  }, [hasFocus, isPaused]);
+  }, [hasFocus, slides.length]);
+
+  if (slides.length === 0) return null;
+
+  const currentIndex = activeIndex % slides.length;
+  const activeSlide = slides[currentIndex];
 
   function moveSlide(direction: number) {
     setActiveIndex(
@@ -86,9 +57,10 @@ export default function HeroSlider() {
           src={activeSlide.image}
           fill
           sizes="100vw"
-          priority={activeIndex === 0}
+          unoptimized
+          priority={currentIndex === 0}
           className="absolute inset-0 object-cover object-center"
-          alt={activeSlide.alt}
+          alt={activeSlide.imageAlt}
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/50 to-black/5" />
 
@@ -96,7 +68,7 @@ export default function HeroSlider() {
           <p className="mb-4 w-fit rounded-full bg-white px-4 py-2 text-xs font-bold text-primary sm:text-sm">
             {activeSlide.category}
           </p>
-          {activeIndex === 0 ? (
+          {currentIndex === 0 ? (
             <h1 className="text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
               {activeSlide.title}
             </h1>
@@ -124,8 +96,8 @@ export default function HeroSlider() {
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 aria-label={`رفتن به اسلاید ${index + 1}: ${slide.title}`}
-                aria-current={index === activeIndex ? "true" : undefined}
-                className={`h-2.5 rounded-full transition-all ${index === activeIndex ? "w-8 bg-white" : "w-2.5 bg-white/55 hover:bg-white"}`}
+                aria-current={index === currentIndex ? "true" : undefined}
+                className={`h-2.5 rounded-full transition-all ${index === currentIndex ? "w-8 bg-white" : "w-2.5 bg-white/55 hover:bg-white"}`}
               />
             ))}
           </div>
@@ -150,7 +122,7 @@ export default function HeroSlider() {
           </div>
         </div>
         <span className="sr-only" aria-live="off">
-          اسلاید {activeIndex + 1} از {slides.length}: {activeSlide.title}
+          اسلاید {currentIndex + 1} از {slides.length}: {activeSlide.title}
         </span>
       </div>
     </section>

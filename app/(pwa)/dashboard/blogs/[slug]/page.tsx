@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { blogArticles, getBlogArticle } from "@/lib/blogs";
+import { getPublishedArticle } from "@/lib/server/site-data";
 
 type BlogPageProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return blogArticles.map(({ slug }) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getBlogArticle(slug);
+  const article = await getPublishedArticle(slug);
   if (!article) return { title: "مطلب پیدا نشد" };
   return {
     title: article.title,
@@ -24,7 +22,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
 
 export default async function BlogArticlePage({ params }: BlogPageProps) {
   const { slug } = await params;
-  const article = getBlogArticle(slug);
+  const article = await getPublishedArticle(slug);
   if (!article) notFound();
 
   return (

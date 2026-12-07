@@ -3,17 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DonorsSection from "@/components/site/DonorsSection";
-import { formatPoyeshAmount, getPoyesh, poyeshes } from "@/lib/poyesh";
+import { formatPoyeshAmount } from "@/lib/poyesh";
+import { getPublishedPoyesh } from "@/lib/server/site-data";
 
 type PoyeshPageProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return poyeshes.map(({ slug }) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PoyeshPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const poyesh = getPoyesh(slug);
+  const poyesh = await getPublishedPoyesh(slug);
   if (!poyesh) return { title: "پویش پیدا نشد" };
 
   return {
@@ -30,7 +29,7 @@ export async function generateMetadata({ params }: PoyeshPageProps): Promise<Met
 
 export default async function PoyeshDetailPage({ params }: PoyeshPageProps) {
   const { slug } = await params;
-  const poyesh = getPoyesh(slug);
+  const poyesh = await getPublishedPoyesh(slug);
   if (!poyesh) notFound();
 
   return (
@@ -42,7 +41,7 @@ export default async function PoyeshDetailPage({ params }: PoyeshPageProps) {
       </nav>
 
       <section className="relative flex min-h-105 items-end overflow-hidden rounded-3xl p-7 sm:p-10">
-        <Image src={poyesh.image} alt={poyesh.alt} fill priority sizes="100vw" className="object-cover" />
+        <Image src={poyesh.image} alt={poyesh.alt} fill unoptimized priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-black/10" />
         <div className="relative z-10 max-w-3xl text-white">
           <p className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-primary">{poyesh.category} · همیشه فعال</p>
@@ -78,7 +77,6 @@ export default async function PoyeshDetailPage({ params }: PoyeshPageProps) {
             <p className="text-sm font-bold text-primary">صدای همراهان</p>
             <h2 id="poyesh-reviews-heading" className="mt-1 text-2xl font-black">دیدگاه‌های همراهان</h2>
           </div>
-          <p className="text-xs text-black/45">دیدگاه‌ها نمونه نمایشی هستند.</p>
         </div>
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           {poyesh.reviews.map((review, index) => (
@@ -86,7 +84,6 @@ export default async function PoyeshDetailPage({ params }: PoyeshPageProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold">{review.name}</h3>
-                  <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">نمونه</span>
                 </div>
                 <span className="text-sm text-amber-600" aria-label={`امتیاز ${formatPoyeshAmount(review.rating)} از ۵`}>
                   <span aria-hidden="true">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</span>
@@ -95,6 +92,7 @@ export default async function PoyeshDetailPage({ params }: PoyeshPageProps) {
               <p className="mt-3 text-sm leading-7 text-black/70">{review.comment}</p>
             </article>
           ))}
+          {!poyesh.reviews.length && <p className="rounded-2xl border border-dashed border-black/15 bg-white px-5 py-8 text-center text-sm leading-7 text-black/50 md:col-span-2">دیدگاه تأییدشده‌ای برای این پویش ثبت نشده است.</p>}
         </div>
       </section>
     </main>

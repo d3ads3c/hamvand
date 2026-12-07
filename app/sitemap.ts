@@ -1,13 +1,29 @@
 import type { MetadataRoute } from "next";
-import { campaigns } from "@/lib/campaigns";
-import { poyeshes } from "@/lib/poyesh";
+import { getPublishedCampaigns, getPublishedPoyeshes } from "@/lib/server/site-data";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   if (!siteUrl) return [];
 
   const baseUrl = siteUrl.replace(/\/$/, "");
-  const routes = ["", "/programs", "/campaigns", ...campaigns.map(({ slug }) => `/campaigns/${slug}`), "/poyesh", ...poyeshes.map(({ slug }) => `/poyesh/${slug}`), "/about", "/contact", "/donate", "/shop", "/archive"];
+  const [campaigns, poyeshes] = await Promise.all([
+    getPublishedCampaigns(),
+    getPublishedPoyeshes(),
+  ]);
+  const routes = [
+    "",
+    "/programs",
+    "/campaigns",
+    ...campaigns.map(({ slug }) => `/campaigns/${slug}`),
+    "/poyesh",
+    ...poyeshes.map(({ slug }) => `/poyesh/${slug}`),
+    "/about",
+    "/contact",
+    "/donate",
+    "/archive",
+  ];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,

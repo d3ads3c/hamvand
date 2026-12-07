@@ -16,15 +16,35 @@ export default function LoginPage() {
   const router = useRouter();
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const normalizedPhone = normalizePhone(phone);
     if (!/^09\d{9}$/.test(normalizedPhone)) {
       setError("شماره همراه را با ۱۱ رقم و با ۰۹ وارد کنید.");
       return;
     }
-    router.push(`/login/otp?phone=${encodeURIComponent(normalizedPhone)}`);
+
+    setIsSubmitting(true);
+    setError("");
+    try {
+      const response = await fetch("/api/v1/auth/otp/request", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ phone: normalizedPhone }),
+      });
+      const result = await response.json() as { error?: { message?: string } };
+      if (!response.ok) throw new Error(result.error?.message || "ارسال کد تایید انجام نشد.");
+
+      const next = new URLSearchParams(window.location.search).get("next");
+      const safeNext = next?.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/dashboard";
+      router.push(`/login/otp?phone=${encodeURIComponent(normalizedPhone)}&next=${encodeURIComponent(safeNext)}`);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "ارسال کد تایید انجام نشد.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -64,10 +84,9 @@ export default function LoginPage() {
                 <input id="phone" type="tel" name="phone" autoComplete="tel-national" inputMode="tel" dir="ltr" value={phone} onChange={(event) => { setPhone(event.target.value); setError(""); }} placeholder="۰۹۱۲۳۴۵۶۷۸۹" className="min-w-0 flex-1 bg-transparent px-4 py-4 text-left outline-none" />
                 <span className="flex items-center border-l border-black/10 px-4 text-sm text-black/55" dir="ltr">+۹۸</span>
               </div>
-              <p className="mt-2 text-xs text-black/50">شماره را با ۰۹ وارد کنید. کد تایید آزمایشی: ۰۰۰۰۰</p>
-              <button type="submit" className="mt-6 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary/90">ادامه</button>
+              {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
+              <button disabled={isSubmitting} type="submit" className="mt-6 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary/90 disabled:cursor-wait disabled:opacity-60">{isSubmitting ? "در حال ارسال..." : "ادامه"}</button>
             </form>
-            <p aria-live="polite" role="status" className="mt-5 min-h-12 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">{error || "پس از وارد کردن شماره، به صفحه جداگانه کد تایید می‌روید."}</p>
             <p className="mt-6 text-center text-xs leading-6 text-black/45">با ادامه، <Link href="/" className="font-bold text-primary">قوانین و حریم خصوصی هموند</Link> را می‌پذیرید.</p>
           </div>
           <footer className="text-center text-xs text-black/45">کانون همیاری و نیکوکاری هموند</footer>

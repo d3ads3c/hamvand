@@ -1,4 +1,5 @@
 import PwaBottomNav from "@/components/pwa/PwaBottomNav";
+import ServiceWorkerRegistration from "@/components/pwa/ServiceWorkerRegistration";
 
 export default function PwaLayout({
   children,
@@ -7,6 +8,7 @@ export default function PwaLayout({
 }>) {
   return (
     <>
+      <ServiceWorkerRegistration />
       {children}
       <PwaBottomNav />
     </>

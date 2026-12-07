@@ -5,6 +5,7 @@ import HeroSlider from "@/components/site/HeroSlider";
 import MissionSection from "@/components/site/MissionSection";
 import StatGrid from "@/components/site/StatGrid";
 import TreeSection from "@/components/site/TreeSection";
+import { getHomeSlides, getImpactStats } from "@/lib/server/site-data";
 
 export const metadata: Metadata = {
   title: "کانون همیاری و نیکوکاری هموند | حمایت از آموزش و جوامع",
@@ -16,11 +17,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [slides, impactStats] = await Promise.all([
+    getHomeSlides(),
+    getImpactStats(),
+  ]);
+
   return (
     <main>
-      <HeroSlider />
-      <StatGrid />
+      <HeroSlider slides={slides} />
+      <StatGrid stats={impactStats} />
       <CampainsSection />
       <BannerSection />
       <MissionSection />

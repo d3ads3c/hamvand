@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { blogArticles } from "@/lib/blogs";
+import { getPublishedArticles } from "@/lib/server/site-data";
 
 export const metadata: Metadata = {
   title: "مجله هموند | همراهان",
@@ -9,7 +9,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function PwaBlogsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function PwaBlogsPage() {
+  const blogArticles = await getPublishedArticles();
   return (
     <main className="min-h-dvh bg-background px-4 pb-32 pt-6 sm:px-8 sm:pt-10">
       <div className="mx-auto max-w-6xl">
@@ -32,6 +35,7 @@ export default function PwaBlogsPage() {
               </div>
             </article>
           ))}
+          {!blogArticles.length && <p className="rounded-2xl bg-white p-6 text-sm leading-7 text-black/60">مطلب منتشرشده‌ای در مجله ثبت نشده است.</p>}
         </div>
       </div>
     </main>

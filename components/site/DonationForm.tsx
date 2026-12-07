@@ -1,28 +1,65 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const amounts = [100000, 250000, 500000, 1000000];
 const formatAmount = (amount: number) => new Intl.NumberFormat("fa-IR").format(amount);
 
-export default function DonationForm({ campaignName }: { campaignName: string }) {
+export default function DonationForm({ campaignName, activitySlug }: { campaignName: string; activitySlug?: string }) {
   const [amount, setAmount] = useState(250000);
   const [customAmount, setCustomAmount] = useState("");
   const [frequency, setFrequency] = useState("once");
   const [anonymous, setAnonymous] = useState(false);
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const idempotencyRef = useRef<{ fingerprint: string; key: string } | null>(null);
   const selectedAmount = customAmount ? Number(customAmount) : amount;
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!Number.isFinite(selectedAmount) || selectedAmount < 1000) {
       setMessage("مبلغ حمایت را به‌صورت معتبر وارد کنید.");
       return;
     }
     const formData = new FormData(event.currentTarget);
-    const donorName = anonymous ? "حامی ناشناس" : String(formData.get("donor-name") || "حامی ناشناس");
-    const interval = frequency === "monthly" ? "ماهانه" : "یک‌باره";
-    setMessage(`پیش‌نمایش حمایت ${interval} ${formatAmount(selectedAmount)} تومانی به نام ${donorName} آماده است؛ پرداخت ثبت نشده است چون درگاه آنلاین فعال نیست.`);
+    const body = {
+      activityKind: activitySlug ? "campaign" : undefined,
+      activitySlug,
+      amountToman: selectedAmount,
+      donorName: formData.get("donor-name"),
+      donorEmail: formData.get("donor-email"),
+      isAnonymous: anonymous,
+      recurring: frequency === "monthly",
+    };
+    const fingerprint = JSON.stringify(body);
+    if (idempotencyRef.current?.fingerprint !== fingerprint) {
+      idempotencyRef.current = { fingerprint, key: crypto.randomUUID() };
+    }
+    setIsSubmitting(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/v1/public/donations", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "idempotency-key": idempotencyRef.current.key,
+        },
+        body: fingerprint,
+      });
+      const result = await response.json() as {
+        data?: { donationId: string; donationStatus: string; paymentStatus: string };
+        error?: { message?: string };
+      };
+      if (!response.ok) throw new Error(result.error?.message || "ثبت حمایت انجام نشد.");
+      const donationReference = result.data?.donationId;
+      if (!donationReference) throw new Error("پاسخ ثبت حمایت معتبر نیست.");
+      idempotencyRef.current = null;
+      setMessage(`درخواست ${donationReference.slice(0, 8)} ذخیره شد؛ پرداخت هنوز انجام نشده و مبلغی برداشت نشده است.`);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "ثبت حمایت انجام نشد.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -54,9 +91,8 @@ export default function DonationForm({ campaignName }: { campaignName: string })
         <span>نام من در فهرست عمومی حامیان نمایش داده نشود.</span>
       </label>
       <div className="mt-6 flex items-center justify-between rounded-xl bg-background p-4"><span className="text-sm">مبلغ انتخابی</span><strong>{formatAmount(selectedAmount || 0)} تومان</strong></div>
-      <button type="submit" className="mt-5 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20">مشاهده پیش‌نمایش حمایت</button>
-      <p aria-live="polite" className="mt-4 min-h-6 text-sm leading-6 text-primary">{message}</p>
-      <p className="mt-2 text-xs leading-6 text-black/50">این فرم برای انتخاب و برآورد مبلغ است و پرداخت یا برداشت وجهی انجام نمی‌دهد.</p>
+      <button type="submit" disabled={isSubmitting} className="mt-5 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20 disabled:opacity-60">{isSubmitting ? "در حال ذخیره..." : "ذخیره درخواست حمایت"}</button>
+      <p role="status" aria-live="polite" className="mt-4 min-h-6 text-sm leading-6 text-primary">{message}</p>
     </form>
   );
 }

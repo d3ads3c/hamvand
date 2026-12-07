@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   formatShopToman,
-  shopProducts,
   treeOptions,
   type TreeOptionId,
 } from "@/lib/shop";
+import { getPublishedProduct } from "@/lib/server/site-data";
 
 const featuredTreeIds = ["jujube", "olive", "mango", "chakko"] as const;
 const treeImages: Record<TreeOptionId, { src: string; alt: string }> = {
@@ -31,10 +31,10 @@ const featuredTrees = featuredTreeIds.map((id) => {
   const tree = treeOptions.find((option) => option.id === id);
   return { ...tree!, ...treeImages[id] };
 });
-const treeProductPrice =
-  shopProducts.find((product) => product.slug === "plant-a-tree")?.price ?? 0;
+export default async function TreeSection() {
+  const treeProduct = await getPublishedProduct("plant-a-tree");
+  if (!treeProduct) return null;
 
-export default function TreeSection() {
   return (
     <section
       aria-labelledby="tree-section-title"
@@ -91,7 +91,7 @@ export default function TreeSection() {
                 <div>
                   <p className="text-xs text-black/45">مبلغ هر نهال</p>
                   <p className="mt-1 text-lg font-black text-primary">
-                    {formatShopToman(treeProductPrice)}
+                    {formatShopToman(treeProduct.price)}
                     <span className="mr-1 text-xs font-bold">تومان</span>
                   </p>
                 </div>

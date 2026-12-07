@@ -65,28 +65,33 @@ export default function DonorsSection({ donors, donateHref }: { donors: DonorEnt
           <p className="text-sm font-bold text-primary">همراهی جمعی</p>
           <h2 id="all-donors-heading" className="mt-1 text-2xl font-black">همه حامیان</h2>
         </div>
-        <span className="text-sm font-bold text-black/55">{numberFa.format(donors.length)} نمونه</span>
+        <span className="text-sm font-bold text-black/55">{numberFa.format(donors.length)} همراه</span>
       </div>
 
-      <ol className="mt-4 divide-y divide-black/10">
-        {sortedDonors.slice(0, 3).map((donor) => (
-          <li key={donor.id} className="flex items-center justify-between gap-3 py-4">
-            <div className="min-w-0">
-              <p className="truncate font-bold">{donor.name || "یک حامی"}</p>
-              <time dateTime={donor.date} className="mt-1 block text-xs text-black/50">{formatDate(donor.date)}</time>
-            </div>
-            <span className="shrink-0 text-sm">{numberFa.format(donor.amount)} تومان</span>
-          </li>
-        ))}
-      </ol>
-
-      <p className="mt-1 text-xs leading-6 text-black/45">نام، مبالغ و تاریخ‌ها نمونه نمایشی هستند؛ این فهرست به سامانه پرداخت متصل نیست.</p>
+      {sortedDonors.length ? (
+        <ol className="mt-4 divide-y divide-black/10">
+          {sortedDonors.slice(0, 3).map((donor) => (
+            <li key={donor.id} className="flex items-center justify-between gap-3 py-4">
+              <div className="min-w-0">
+                <p className="truncate font-bold">{donor.name || "حامی ناشناس"}</p>
+                <time dateTime={donor.date} className="mt-1 block text-xs text-black/50">{formatDate(donor.date)}</time>
+              </div>
+              <span className="shrink-0 text-sm">{numberFa.format(donor.amount)} تومان</span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="mt-4 rounded-xl bg-background px-4 py-6 text-center text-sm leading-7 text-black/55">
+          اطلاعات تأییدشده‌ای برای نمایش عمومی در دسترس نیست.
+        </p>
+      )}
       <button
         type="button"
         onClick={() => setIsOpen(true)}
+        disabled={!sortedDonors.length}
         className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-primary px-5 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        نمایش همه {numberFa.format(donors.length)} حامی نمونه
+        نمایش فهرست حامیان
       </button>
       <Link href={donateHref} className="mt-3 flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90">
         پیوستن به حامیان
@@ -108,7 +113,7 @@ export default function DonorsSection({ donors, donateHref }: { donors: DonorEnt
           >
             <header className="flex items-start justify-between gap-4 border-b border-black/10 p-5 sm:p-6">
               <div>
-                <p className="text-xs font-bold text-primary">فهرست کامل نمونه‌ها · مرتب‌شده بر اساس تاریخ</p>
+                <p className="text-xs font-bold text-primary">مرتب‌شده بر اساس تاریخ</p>
                 <h2 id="donors-dialog-title" className="mt-1 text-xl font-black">همه حامیان</h2>
               </div>
               <button
@@ -127,7 +132,7 @@ export default function DonorsSection({ donors, donateHref }: { donors: DonorEnt
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{numberFa.format(index + 1)}</span>
                     <div className="min-w-0">
-                      <p className="truncate font-bold">{donor.name || "یک حامی"}</p>
+                      <p className="truncate font-bold">{donor.name || "حامی ناشناس"}</p>
                       <time dateTime={donor.date} className="mt-1 block text-xs text-black/50">{formatDate(donor.date)}</time>
                     </div>
                   </div>
@@ -135,7 +140,6 @@ export default function DonorsSection({ donors, donateHref }: { donors: DonorEnt
                 </li>
               ))}
             </ol>
-            <p className="border-t border-black/10 px-5 py-4 text-xs leading-6 text-black/50 sm:px-6">اطلاعات این فهرست نمونه است و به‌عنوان سابقه واقعی حمایت تلقی نمی‌شود.</p>
           </div>
         </div>
       )}

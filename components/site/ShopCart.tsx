@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { bannerTemplates, formatShopToman, getTreeOption, shopProducts } from "@/lib/shop";
-import { shopCartStorageKey, type ShopCartItem } from "@/lib/shop-cart";
+import { bannerTemplates, formatShopToman, getTreeOption, type ShopProduct } from "@/lib/shop";
+import { getStoredShopCart, shopCartStorageKey, type ShopCartItem } from "@/lib/shop-cart";
 
 function displayDate(isoDate?: string) {
   if (!isoDate) return "";
@@ -15,23 +15,40 @@ function displayDate(isoDate?: string) {
 
 export default function ShopCart() {
   const [items, setItems] = useState<ShopCartItem[]>([]);
+  const [products, setProducts] = useState<ShopProduct[]>([]);
   const [isReady, setIsReady] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(shopCartStorageKey);
-      const parsed = stored ? JSON.parse(stored) as ShopCartItem[] : [];
-      setItems(Array.isArray(parsed) ? parsed.filter((item) => item && typeof item.id === "string" && typeof item.productSlug === "string") : []);
-    } catch {
-      setItems([]);
-    }
-    setIsReady(true);
+    let active = true;
+    fetch("/api/v1/public/products", { cache: "no-store" })
+      .then(async (response) => {
+        const result = await response.json() as { data?: ShopProduct[]; error?: { message?: string } };
+        if (!response.ok || !result.data) throw new Error(result.error?.message || "دریافت محصولات انجام نشد.");
+        if (active) {
+          setProducts(result.data);
+          setItems(getStoredShopCart());
+        }
+      })
+      .catch((fetchError: unknown) => {
+        if (active) {
+          setError(fetchError instanceof Error ? fetchError.message : "دریافت محصولات انجام نشد.");
+          setItems(getStoredShopCart());
+        }
+      })
+      .finally(() => {
+        if (active) setIsReady(true);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const total = useMemo(() => items.reduce((sum, item) => {
-    const product = shopProducts.find((entry) => entry.slug === item.productSlug);
+    const product = products.find((entry) => entry.slug === item.productSlug);
     return sum + (product?.price ?? 0) * Math.max(1, item.quantity || 1);
-  }, 0), [items]);
+  }, 0), [items, products]);
 
   function removeItem(itemId: string) {
     const nextItems = items.filter((item) => item.id !== itemId);
@@ -41,6 +58,7 @@ export default function ShopCart() {
     } catch {
       // Cart remains updated for the current view if browser storage is unavailable.
     }
+
   }
 
   return (
@@ -58,11 +76,11 @@ export default function ShopCart() {
           <div className="mt-7 grid gap-5 lg:grid-cols-[1fr_320px]">
             <section aria-label="اقلام سبد خرید" className="space-y-3">
               {items.map((item) => {
-                const product = shopProducts.find((entry) => entry.slug === item.productSlug);
+                const product = products.find((entry) => entry.slug === item.productSlug);
                 if (!product) return null;
                 return (
                   <article key={item.id} className="grid gap-4 rounded-2xl border border-black/5 bg-white p-4 sm:grid-cols-[140px_1fr] sm:p-5">
-                    <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-background sm:aspect-square"><Image src={product.image} alt={product.imageAlt} fill sizes="140px" className="object-cover" /></div>
+                    <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-background sm:aspect-square"><Image src={product.image} alt={product.imageAlt} fill unoptimized sizes="140px" className="object-cover" /></div>
                     <div className="flex min-w-0 flex-col justify-center">
                       <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold text-primary">{product.category}</p><h2 className="mt-1 font-black">{product.name}</h2></div><button type="button" onClick={() => removeItem(item.id)} className="shrink-0 text-xs font-bold text-black/45 underline underline-offset-4 hover:text-red-700">حذف</button></div>
                       <p className="mt-3 text-sm text-black/60">{product.categoryKey === "tree" ? "نام روی گواهی:" : "نام روی بنر:"} <strong className="text-black">{item.displayName}</strong></p>
@@ -85,10 +103,10 @@ export default function ShopCart() {
               <div className="mt-3 flex justify-between gap-3 text-sm"><span className="text-black/55">جمع کل</span><strong>{formatShopToman(total)} تومان</strong></div>
               <Link href="/checkout" className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90">ادامه به تسویه‌حساب</Link>
               <Link href="/shop" className="mt-4 block text-center text-xs font-bold text-primary">افزودن محصول دیگر</Link>
-              <p className="mt-4 text-[11px] leading-5 text-black/40">این سفارش آزمایشی است و هیچ پرداخت واقعی انجام نمی‌شود.</p>
             </aside>
           </div>
         )}
+        {error && <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>}
       </div>
     </main>
   );

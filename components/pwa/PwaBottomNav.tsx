@@ -1,6 +1,6 @@
 "use client";
 
-import { Home01Icon, NewsIcon, TreeIcon, UserGroupIcon, Wallet01Icon } from "@hugeicons/core-free-icons";
+import { Home01Icon, NewsIcon, TreeIcon, UserGroupIcon, UserIcon, Wallet01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,6 +11,7 @@ const destinations = [
   { href: "/dashboard/community", label: "باشگاه", icon: UserGroupIcon },
   { href: "/dashboard/donate", label: "حمایت", icon: Wallet01Icon },
   { href: "/dashboard/blogs", label: "مجله", icon: NewsIcon },
+  { href: "/dashboard/profile", label: "پروفایل", icon: UserIcon },
 ];
 
 export default function PwaBottomNav() {

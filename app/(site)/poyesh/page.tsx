@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageIntro from "@/components/site/PageIntro";
-import { formatPoyeshAmount, poyeshes } from "@/lib/poyesh";
+import { getPublishedPoyeshes } from "@/lib/server/site-data";
 
 export const metadata: Metadata = {
   title: "پویش‌های هموند",
@@ -14,7 +14,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PoyeshPage() {
+export const dynamic = "force-dynamic";
+
+export default async function PoyeshPage() {
+  const poyeshes = await getPublishedPoyeshes();
   return (
     <main className="px-5 py-12 sm:px-10 lg:px-20">
       <PageIntro
@@ -27,25 +30,21 @@ export default function PoyeshPage() {
         {poyeshes.map((poyesh) => (
           <article key={poyesh.slug} className="overflow-hidden rounded-3xl bg-white">
             <div className="relative aspect-[4/3]">
-              <Image src={poyesh.image} alt={poyesh.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover" />
+              <Image src={poyesh.image} alt={poyesh.alt} fill unoptimized sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover" />
               <span className="absolute right-4 top-4 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-primary">همیشه فعال</span>
             </div>
             <div className="p-6 sm:p-7">
               <p className="text-sm font-bold text-primary">{poyesh.category}</p>
               <h2 className="mt-2 text-xl font-black leading-8">{poyesh.title}</h2>
               <p className="mt-3 text-sm leading-7 text-black/65">{poyesh.description}</p>
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-black/10 pt-4 text-xs text-black/55">
-                <span>{formatPoyeshAmount(poyesh.donorCount)} همراه نمونه</span>
-                <span>{formatPoyeshAmount(poyesh.reviews.length)} دیدگاه نمونه</span>
-              </div>
               <Link href={`/poyesh/${poyesh.slug}`} className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90">
                 جزئیات پویش
               </Link>
             </div>
           </article>
         ))}
+        {!poyeshes.length && <p className="rounded-2xl bg-white p-6 text-sm leading-7 text-black/60">در حال حاضر پویش منتشرشده‌ای در دسترس نیست.</p>}
       </section>
-      <p className="mt-6 text-xs leading-6 text-black/45">نام حامیان، تعداد همراهان و دیدگاه‌ها در این نسخه نمونه نمایشی هستند.</p>
     </main>
   );
 }

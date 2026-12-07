@@ -6,11 +6,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function CertificatePage({
-  params,
-}: {
-  params: Promise<{ activityId: string }>;
-}) {
-  const { activityId } = await params;
-  return <CertificateView activityId={activityId} />;
+export default function CertificatePage() {
+  return <CertificateView />;
 }

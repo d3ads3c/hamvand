@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
 
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   },
   description: "کانون همیاری و نیکوکاری هموند؛ همراه خیرین برای حمایت مسئولانه از آموزش، سلامت و توانمندسازی جوامع کم‌برخوردار.",
   applicationName: "کانون هموند",
+  manifest: "/manifest.webmanifest",
   keywords: ["کانون هموند", "خیریه هموند", "نیکوکاری", "کمک به آموزش", "حمایت از بلوچستان", "کمپین نیکوکاری"],
   openGraph: {
     type: "website",
@@ -26,6 +27,11 @@ export const metadata: Metadata = {
     description: "همراه خیرین برای حمایت مسئولانه از جوامع کم‌برخوردار.",
   },
   robots: { index: true, follow: true },
+};
+export const viewport: Viewport = {
+  themeColor: "#17633b",
+  width: "device-width",
+  initialScale: 1,
 };
 const bakh = localFont({
   src: [

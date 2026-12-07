@@ -4,17 +4,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CampaignReviews from "@/components/site/CampaignReviews";
 import DonorsSection from "@/components/site/DonorsSection";
-import { campaigns, formatToman, getCampaign, getCampaignEta, getCampaignProgress } from "@/lib/campaigns";
+import { formatToman, getCampaignProgress } from "@/lib/campaigns";
+import { getPublishedCampaign } from "@/lib/server/site-data";
 
 type CampaignPageProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return campaigns.map(({ slug }) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: CampaignPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const campaign = getCampaign(slug);
+  const campaign = await getPublishedCampaign(slug);
   if (!campaign) return { title: "کمپین پیدا نشد" };
 
   return {
@@ -31,11 +30,10 @@ export async function generateMetadata({ params }: CampaignPageProps): Promise<M
 
 export default async function CampaignDetailPage({ params }: CampaignPageProps) {
   const { slug } = await params;
-  const campaign = getCampaign(slug);
+  const campaign = await getPublishedCampaign(slug);
   if (!campaign) notFound();
 
   const progress = getCampaignProgress(campaign);
-  const etaMonths = getCampaignEta(campaign);
 
   return (
     <main className="px-5 py-10 sm:px-10 lg:px-20">
@@ -45,7 +43,7 @@ export default async function CampaignDetailPage({ params }: CampaignPageProps) 
         <span className="text-black">{campaign.title}</span>
       </nav>
       <section className="relative flex min-h-105 items-end overflow-hidden rounded-3xl p-7 sm:p-10">
-        <Image src={campaign.image} alt={campaign.alt} fill priority sizes="100vw" className="object-cover" />
+        <Image src={campaign.image} alt={campaign.alt} fill unoptimized priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-black/10" />
         <div className="relative z-10 max-w-3xl text-white">
           <p className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-primary">{campaign.status}</p>
@@ -57,9 +55,6 @@ export default async function CampaignDetailPage({ params }: CampaignPageProps) 
 
       {campaign.targetAmount > 0 ? (
         <>
-          <p className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm leading-7 text-amber-950">
-            توجه: ارقام، اسامی حامیان و برآورد زمان در این نسخه داده نمونه نمایشی هستند و گزارش مالی واقعی نیستند.
-          </p>
           <section aria-labelledby="campaign-progress" className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
             <div className="rounded-3xl bg-white p-6 sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-4">
@@ -78,7 +73,6 @@ export default async function CampaignDetailPage({ params }: CampaignPageProps) 
             <div className="grid grid-cols-2 gap-4">
               <article className="rounded-3xl bg-white p-6"><p className="text-sm text-black/60">مجموع کمک‌ها</p><p className="mt-3 text-2xl font-black">{formatToman(campaign.raisedAmount)}</p><p className="mt-1 text-sm text-black/60">تومان</p></article>
               <article className="rounded-3xl bg-white p-6"><p className="text-sm text-black/60">تعداد حامیان</p><p className="mt-3 text-2xl font-black">{formatToman(campaign.donorCount)}</p><p className="mt-1 text-sm text-black/60">حامی</p></article>
-              <article className="col-span-2 rounded-3xl bg-primary p-6 text-white"><p className="text-sm text-white/75">برآورد زمان تا تکمیل هدف</p><p className="mt-3 text-2xl font-black">حدود {formatToman(etaMonths)} ماه</p><p className="mt-2 text-xs leading-6 text-white/75">بر اساس میانگین ماهانه نمونه؛ زمان واقعی به روند مشارکت‌ها بستگی دارد.</p></article>
             </div>
           </section>
         </>
@@ -125,7 +119,7 @@ export default async function CampaignDetailPage({ params }: CampaignPageProps) 
         )}
       </section>
 
-      <CampaignReviews campaignSlug={campaign.slug} />
+      <CampaignReviews />
     </main>
   );
 }

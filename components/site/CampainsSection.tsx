@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { campaigns } from "@/lib/campaigns";
+import { getPublishedCampaigns } from "@/lib/server/site-data";
 
-export default function CampainsSection() {
+export default async function CampainsSection() {
+  const campaigns = await getPublishedCampaigns();
   return (
     <section
       aria-labelledby="home-campaigns-heading"
@@ -44,6 +45,7 @@ export default function CampainsSection() {
                 src={campaign.image}
                 alt={campaign.alt}
                 fill
+                unoptimized
                 sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
@@ -68,6 +70,7 @@ export default function CampainsSection() {
             </div>
           </article>
         ))}
+        {!campaigns.length && <p className="rounded-2xl bg-white p-6 text-sm leading-7 text-black/60">در حال حاضر کمپین منتشرشده‌ای در دسترس نیست.</p>}
       </div>
     </section>
   );

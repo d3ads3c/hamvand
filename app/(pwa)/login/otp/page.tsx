@@ -17,9 +17,14 @@ function OtpContent() {
   const searchParams = useSearchParams();
   const queryPhone = searchParams.get("phone") ?? "";
   const phone = /^09\d{9}$/.test(normalizeDigits(queryPhone)) ? normalizeDigits(queryPhone) : "";
+  const queryNext = searchParams.get("next");
+  const nextPath = queryNext?.startsWith("/") && !queryNext.startsWith("//") && !queryNext.includes("\\")
+    ? queryNext
+    : "/dashboard";
   const [code, setCode] = useState("");
-  const [notice, setNotice] = useState("برای ورود آزمایشی، کد ۰۰۰۰۰ را وارد کنید.");
-  const [seconds, setSeconds] = useState(0);
+  const [notice, setNotice] = useState("");
+  const [seconds, setSeconds] = useState(60);
+  const [submitting, setSubmitting] = useState(false);
   const codeInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -32,30 +37,51 @@ function OtpContent() {
     return () => window.clearTimeout(timer);
   }, [seconds]);
 
-  function resendCode() {
-    if (seconds > 0) return;
-    setNotice("کد آزمایشی برای ورود: ۰۰۰۰۰");
-    setSeconds(60);
+  async function resendCode() {
+    if (seconds > 0 || !phone) return;
+    setNotice("");
+    try {
+      const response = await fetch("/api/v1/auth/otp/request", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ phone }),
+      });
+      const result = await response.json() as { error?: { message?: string } };
+      if (!response.ok) throw new Error(result.error?.message || "ارسال دوباره کد انجام نشد.");
+      setNotice("کد تایید دوباره ارسال شد.");
+      setSeconds(60);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "ارسال دوباره کد انجام نشد.");
+    }
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!/^\d{5}$/.test(code)) {
-      setNotice("کد تایید آزمایشی باید ۵ رقم باشد.");
+    if (!phone) {
+      setNotice("شماره همراه معتبر نیست. دوباره وارد شوید.");
       return;
     }
-    if (code !== "00000") {
-      setNotice("کد واردشده درست نیست. برای ورود آزمایشی از ۰۰۰۰۰ استفاده کنید.");
+    if (!/^\d{6}$/.test(code)) {
+      setNotice("کد تایید باید ۶ رقم باشد.");
       return;
     }
 
+    setSubmitting(true);
+    setNotice("");
     try {
-      window.localStorage.setItem("hamvand-demo-authenticated", "true");
-      if (phone) window.localStorage.setItem("hamvand-demo-member-phone", phone);
-    } catch {
-      // Continue to the dashboard for this session if browser storage is unavailable.
+      const response = await fetch("/api/v1/auth/otp/verify", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ phone, code }),
+      });
+      const result = await response.json() as { error?: { message?: string } };
+      if (!response.ok) throw new Error(result.error?.message || "تایید شماره انجام نشد.");
+      router.replace(nextPath);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "تایید شماره انجام نشد.");
+    } finally {
+      setSubmitting(false);
     }
-    router.push("/dashboard");
   }
 
   return (
@@ -89,22 +115,21 @@ function OtpContent() {
             <p className="text-sm font-bold text-primary">مرحله دوم ورود</p>
             <h2 className="mt-3 text-3xl font-black">کد تایید را وارد کنید</h2>
             <p className="mt-3 leading-7 text-black/60">
-              {phone ? <>کد ۵ رقمی برای شماره <span dir="ltr" className="font-bold text-black">{phone}</span></> : "برای ورود آزمایشی، کد ۰۰۰۰۰ را وارد کنید."}
+              {phone ? <>کد ۶ رقمی برای شماره <span dir="ltr" className="font-bold text-black">{phone}</span></> : "برای ادامه، دوباره شماره همراه خود را وارد کنید."}
             </p>
-            <Link href="/login" className="mt-3 w-fit text-sm font-bold text-primary underline underline-offset-4">{phone ? "ویرایش شماره همراه" : "بازگشت به ورود با شماره"}</Link>
+            <Link href={`/login?next=${encodeURIComponent(nextPath)}`} className="mt-3 w-fit text-sm font-bold text-primary underline underline-offset-4">{phone ? "ویرایش شماره همراه" : "بازگشت به ورود با شماره"}</Link>
 
             <form onSubmit={handleSubmit} className="mt-8">
               <label htmlFor="otp" className="text-sm font-bold">کد یک‌بارمصرف</label>
-              <input ref={codeInput} id="otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" maxLength={5} value={code} onChange={(event) => { setCode(normalizeDigits(event.target.value).slice(0, 5)); setNotice(""); }} placeholder="00000" className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-4 text-center text-2xl tracking-[0.5em] outline-none focus-visible:ring-2 focus-visible:ring-primary/40" />
+              <input ref={codeInput} id="otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" maxLength={6} value={code} onChange={(event) => { setCode(normalizeDigits(event.target.value).slice(0, 6)); setNotice(""); }} placeholder="••••••" className="mt-2 w-full rounded-xl border border-black/15 bg-background px-4 py-4 text-center text-2xl tracking-[0.5em] outline-none focus-visible:ring-2 focus-visible:ring-primary/40" />
               <div className="mt-4 flex items-center justify-between gap-3 text-sm">
                 <span className="text-black/55">کدی دریافت نکردید؟</span>
-                <button type="button" disabled={seconds > 0} onClick={resendCode} className={`font-bold ${seconds > 0 ? "text-black/35" : "text-primary"}`}>ارسال دوباره {seconds > 0 ? `(${seconds} ثانیه)` : ""}</button>
+                <button type="button" disabled={seconds > 0 || !phone} onClick={resendCode} className={`font-bold ${seconds > 0 || !phone ? "text-black/35" : "text-primary"}`}>ارسال دوباره {seconds > 0 ? `(${seconds} ثانیه)` : ""}</button>
               </div>
-              <button type="submit" className="mt-6 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary/90">تایید و ورود</button>
+              <button disabled={submitting || !phone} type="submit" className="mt-6 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary/90 disabled:cursor-wait disabled:opacity-60">{submitting ? "در حال بررسی..." : "تایید و ورود"}</button>
             </form>
 
-            <p aria-live="polite" role="status" className="mt-5 min-h-12 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">{notice}</p>
-            <p className="mt-6 text-center text-xs leading-6 text-black/45">ورود آزمایشی با کد ۰۰۰۰۰ انجام می‌شود؛ احراز هویت واقعی هنوز فعال نیست.</p>
+            {notice && <p aria-live="polite" role="status" className="mt-5 min-h-12 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">{notice}</p>}
           </div>
           <footer className="text-center text-xs text-black/45">کانون همیاری و نیکوکاری هموند</footer>
         </section>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { campaigns, formatToman, getCampaignProgress } from "@/lib/campaigns";
+import { formatToman, getCampaignProgress } from "@/lib/campaigns";
+import { getPublishedCampaigns } from "@/lib/server/site-data";
 
 export const metadata: Metadata = {
   title: "کمپین‌ها | همراهان هموند",
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function PwaCampaignsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function PwaCampaignsPage() {
+  const campaigns = await getPublishedCampaigns();
   return (
     <main className="min-h-dvh bg-background px-4 pb-32 pt-6 sm:px-8 sm:pt-10">
       <div className="mx-auto max-w-6xl">
@@ -32,8 +36,8 @@ export default function PwaCampaignsPage() {
                   <p className="mt-3 line-clamp-2 text-sm leading-7 text-black/65">{campaign.description}</p>
                   {campaign.targetAmount > 0 ? (
                     <>
-                      <div className="mt-5 flex justify-between text-xs"><span>پیشرفت نمونه</span><span>{progress}٪</span></div>
-                      <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label={`پیشرفت نمونه ${campaign.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} /></div>
+                      <div className="mt-5 flex justify-between text-xs"><span>پیشرفت</span><span>{progress}٪</span></div>
+                      <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label={`پیشرفت ${campaign.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} /></div>
                       <p className="mt-2 text-xs text-black/55">{formatToman(campaign.raisedAmount)} از {formatToman(campaign.targetAmount)} تومان</p>
                     </>
                   ) : (
@@ -46,8 +50,8 @@ export default function PwaCampaignsPage() {
               </article>
             );
           })}
+          {!campaigns.length && <p className="rounded-2xl bg-white p-6 text-sm leading-7 text-black/60">در حال حاضر کمپین منتشرشده‌ای در دسترس نیست.</p>}
         </div>
-        <p className="mt-5 rounded-xl bg-amber-50 p-4 text-xs leading-6 text-amber-950">آمار مالی این نسخه نمونه نمایشی است و باید با داده‌های تاییدشده جایگزین شود.</p>
       </div>
     </main>
   );
