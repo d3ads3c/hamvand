@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...poyeshes.map(({ slug }) => `/poyesh/${slug}`),
     "/about",
     "/contact",
+    "/qr",
     "/donate",
     "/archive",
   ];

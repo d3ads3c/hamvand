@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -30,9 +31,20 @@ export default function HeadBar() {
   return (
     <header className="relative z-40 px-5 py-4 sm:px-10 sm:py-5 lg:px-20">
       <div className="flex items-center justify-between gap-3">
-        <Link href="/" className="shrink-0">
-          <p className="font-bold">کانون هموند</p>
-          <p className="text-xs font-light text-gray-500">کانون همیاری و نیکوکاری</p>
+        <Link href="/" className="flex shrink-0 items-center gap-3">
+          <Image
+            src="/img/hamvand-logo.png"
+            alt="نشان کانون هموند"
+            width={48}
+            height={48}
+            className="size-11 object-contain sm:size-12"
+          />
+          <span>
+            <span className="block font-bold">کانون هموند</span>
+            <span className="mt-1 block text-xs font-light text-gray-500">
+              کانون همیاری و نیکوکاری
+            </span>
+          </span>
         </Link>
         <nav aria-label="ناوبری اصلی" className="hidden xl:block">
           <ul className="flex items-center justify-center gap-1 rounded-full bg-white p-1 text-sm">
