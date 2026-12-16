@@ -5,16 +5,22 @@ const footerLinks = [
   { href: "/programs", label: "برنامه‌ها" },
   { href: "/campaigns", label: "کمپین‌ها" },
   { href: "/poyesh", label: "پویش‌های همیشگی" },
-  { href: "/shop", label: "فروشگاه همراهی" },
-  { href: "/cart", label: "سبد خرید" },
   { href: "/archive", label: "آرشیو تصاویر" },
   { href: "/about", label: "درباره هموند" },
 ];
 
-export default function Footer() {
+export default function Footer({ shopEnabled }: { shopEnabled: boolean }) {
   const currentYear = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
     year: "numeric",
   }).format(new Date());
+  const visibleFooterLinks = [
+    ...footerLinks.slice(0, 4),
+    ...(shopEnabled ? [
+      { href: "/shop", label: "فروشگاه همراهی" },
+      { href: "/cart", label: "سبد خرید" },
+    ] : []),
+    ...footerLinks.slice(4),
+  ];
 
   return (
     <footer className="px-5 pb-6 pt-10 sm:px-10 sm:pb-8 lg:px-20">
@@ -57,7 +63,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-5 max-w-md text-sm leading-7 text-white/65">
-              از سال ۱۳۹۸، در کنار خیرین و جوامع محلی برای گسترش فرصت‌های
+              از سال ۱۳۷۱، در کنار خیرین و جوامع محلی برای گسترش فرصت‌های
               آموزشی، سلامت و رفاه، و توانمندسازی پایدار تلاش می‌کنیم.
             </p>
           </div>
@@ -65,7 +71,7 @@ export default function Footer() {
           <nav aria-label="پیوندهای سایت">
             <h2 className="text-sm font-bold">دسترسی سریع</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
-              {footerLinks.map((item) => (
+              {visibleFooterLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     className="text-sm text-white/65 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"

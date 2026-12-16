@@ -1,5 +1,6 @@
 import { ApiError, jsonError, readJsonObject } from "@/lib/server/api";
 import { getCurrentCustomer } from "@/lib/server/customer-auth";
+import { arePaymentsEnabled } from "@/lib/features";
 import { recordDonation } from "@/lib/server/finance";
 
 export const runtime = "nodejs";
@@ -14,6 +15,10 @@ function getIdempotencyKey(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    if (!arePaymentsEnabled()) {
+      throw new ApiError(503, "PAYMENTS_DISABLED", "ثبت حمایت مالی در حال حاضر غیرفعال است.");
+    }
+
     const body = await readJsonObject(request);
     const allowedFields = [
       "activityKind",

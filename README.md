@@ -4,10 +4,11 @@ Persian RTL website and member PWA built with Next.js.
 
 ## Database setup
 
-The app uses PostgreSQL from server-side code. Copy `.env.example` to `.env.local`, set `DATABASE_URL` and a random `AUTH_SECRET` of at least 32 characters, then apply the additive migration to the database containing the supplied dump:
+The app uses PostgreSQL from server-side code. Copy `.env.example` to `.env.local`, set `DATABASE_URL` and a random `AUTH_SECRET` of at least 32 characters, then apply the migrations in order to the database containing the supplied dump:
 
 ```sh
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/migrations/20261207_customer_auth.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/migrations/20261216_donation_activity_id.sql
 ```
 
 The migration extends `customers`, adds hashed OTP/session storage, persisted contact and non-cash submissions, and adds CMS tables for published articles, products, programs, homepage slides, and impact statistics. It also creates `donations`, `orders`, immutable `order_items`, scheduled banner deliveries, and `payment_transactions` tables. Donation requests, order lines, delivery schedules, and their payment-attempt records are written atomically with idempotency keys. A stored donation/order is not a successful payment: until a provider is configured, payment attempts remain `not_started`, donations remain pending, orders remain awaiting payment, and banner deliveries remain `awaiting_payment`; no amount is charged or banner sent.
@@ -33,6 +34,8 @@ The provider endpoint must return a successful HTTP status and a JSON response o
 The app manifest is served at `/manifest.webmanifest`. The service worker provides an offline fallback and does not cache API responses or member pages. Dashboard routes require an authenticated session. Published lists and profile/contact changes require the database migration and environment configuration above.
 
 Payment checkout is not enabled until a payment provider is configured. Donation and store-order endpoints store pending financial records and explicitly report that payment is unavailable; they never claim a payment succeeded. Configure the provider's initiation and verified callback/webhook before allowing payment to be collected or deliveries to be scheduled. The existing external dashboard remains responsible for managing content; this app does not add an admin dashboard.
+
+Set `NEXT_PUBLIC_SHOP_ENABLED=true` to enable storefront pages and product APIs, and `NEXT_PUBLIC_PAYMENTS_ENABLED=true` to allow donation and store-order submissions. Both default to disabled. These public environment values are embedded at build time, so rebuild the app after changing them.
 
 ## Development
 

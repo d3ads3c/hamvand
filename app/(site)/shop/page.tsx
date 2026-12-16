@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import ShopCatalog from "@/components/site/ShopCatalog";
+import { isShopEnabled } from "@/lib/features";
 
 export const metadata: Metadata = {
   title: "فروشگاه همراهی",
@@ -8,5 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ShopPage() {
+  if (!isShopEnabled()) notFound();
+
   return <ShopCatalog />;
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import DonationForm from "@/components/site/DonationForm";
 import PageIntro from "@/components/site/PageIntro";
 import { formatToman, getCampaignProgress } from "@/lib/campaigns";
+import { arePaymentsEnabled } from "@/lib/features";
 import { getPublishedCampaign, getPublishedCampaigns } from "@/lib/server/site-data";
 
 export const metadata: Metadata = {
@@ -58,7 +59,11 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
             <div className="mt-6 flex flex-wrap gap-3"><Link href="/campaigns" className="rounded-full bg-primary px-5 py-3 text-sm text-white">دیدن کمپین‌ها</Link><Link href="/programs" className="rounded-full bg-primary/10 px-5 py-3 text-sm font-bold text-primary">آشنایی با برنامه‌ها</Link></div>
           </section>
         </div>
-        <DonationForm campaignName={campaignName} activitySlug={selectedCampaign?.slug} />
+        {arePaymentsEnabled()
+          ? <DonationForm campaignName={campaignName} activitySlug={selectedCampaign?.slug} />
+          : <p role="status" className="rounded-3xl bg-white p-7 text-sm leading-7 text-black/65">
+            ثبت حمایت مالی و پرداخت در حال حاضر غیرفعال است.
+          </p>}
       </div>
       <section className="mt-12">
         <div className="flex flex-wrap items-end justify-between gap-4">

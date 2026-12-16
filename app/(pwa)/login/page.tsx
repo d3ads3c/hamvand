@@ -82,7 +82,6 @@ export default function LoginPage() {
               <label htmlFor="phone" className="text-sm font-bold">شماره همراه</label>
               <div className="mt-2 flex overflow-hidden rounded-xl border border-black/15 bg-background focus-within:border-primary">
                 <input id="phone" type="tel" name="phone" autoComplete="tel-national" inputMode="tel" dir="ltr" value={phone} onChange={(event) => { setPhone(event.target.value); setError(""); }} placeholder="۰۹۱۲۳۴۵۶۷۸۹" className="min-w-0 flex-1 bg-transparent px-4 py-4 text-left outline-none" />
-                <span className="flex items-center border-l border-black/10 px-4 text-sm text-black/55" dir="ltr">+۹۸</span>
               </div>
               {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
               <button disabled={isSubmitting} type="submit" className="mt-6 w-full rounded-full bg-primary px-6 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary/90 disabled:cursor-wait disabled:opacity-60">{isSubmitting ? "در حال ارسال..." : "ادامه"}</button>

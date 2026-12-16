@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetails from "@/components/site/ProductDetails";
+import { isShopEnabled } from "@/lib/features";
 import { getTreeOption } from "@/lib/shop";
 import { getPublishedProduct } from "@/lib/server/site-data";
 
@@ -17,6 +18,8 @@ export default async function ShopProductPage({
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ tree?: string | string[] }>;
 }) {
+  if (!isShopEnabled()) notFound();
+
   const [{ slug }, { tree }] = await Promise.all([params, searchParams]);
   const product = await getPublishedProduct(slug);
   if (!product) notFound();

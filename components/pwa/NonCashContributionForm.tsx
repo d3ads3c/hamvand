@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type ContributionKind = "goods" | "skill";
+type SubmissionStatus = "submitting" | "submitted";
 
 const contributionOptions: Record<ContributionKind, string[]> = {
   goods: ["لوازم آموزشی", "مواد غذایی", "نهال و ملزومات طبیعت", "لوازم خانه و مسکن", "پوشاک", "سایر کالاها"],
@@ -13,6 +14,54 @@ export default function NonCashContributionForm() {
   const [kind, setKind] = useState<ContributionKind>("goods");
   const [notice, setNotice] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<SubmissionStatus | null>(null);
+  const [submissionReference, setSubmissionReference] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const isStatusModalOpen = submissionStatus !== null;
+
+  useEffect(() => {
+    if (!isStatusModalOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, [isStatusModalOpen]);
+
+  useEffect(() => {
+    if (!submissionStatus) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" && submissionStatus === "submitted") {
+        setSubmissionStatus(null);
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>("button:not([disabled])");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first) {
+        event.preventDefault();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [submissionStatus]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,6 +69,8 @@ export default function NonCashContributionForm() {
     const formData = new FormData(form);
     setIsSubmitting(true);
     setNotice("");
+    setSubmissionReference(null);
+    setSubmissionStatus("submitting");
     try {
       const response = await fetch("/api/v1/public/noncash-submissions", {
         method: "POST",
@@ -39,8 +90,10 @@ export default function NonCashContributionForm() {
         throw new Error(result.error?.message || "ثبت پیشنهاد انجام نشد.");
       }
       form.reset();
-      setNotice(`پیشنهاد شما ثبت شد. کد پیگیری: ${result.data.id}`);
+      setSubmissionReference(result.data.id);
+      setSubmissionStatus("submitted");
     } catch (error) {
+      setSubmissionStatus(null);
       setNotice(error instanceof Error ? error.message : "ثبت پیشنهاد انجام نشد.");
     } finally {
       setIsSubmitting(false);
@@ -102,6 +155,49 @@ export default function NonCashContributionForm() {
           <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm leading-6 text-primary">{notice}</p>
         </div>
       </form>
+      {submissionStatus && (
+        <div
+          className="fixed inset-0 z-100 flex items-center justify-center bg-black/65 p-3 backdrop-blur-sm sm:p-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && submissionStatus === "submitted") {
+              setSubmissionStatus(null);
+            }
+          }}
+        >
+          <section
+            ref={dialogRef}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contribution-status-title"
+            aria-describedby="contribution-status-description"
+            className="w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl outline-none sm:p-8"
+          >
+            {submissionStatus === "submitting" ? (
+              <>
+                <span aria-hidden="true" className="mx-auto block size-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
+                <h3 id="contribution-status-title" className="mt-4 text-xl font-black">در حال ثبت پیشنهاد</h3>
+                <p id="contribution-status-description" role="status" className="mt-2 text-sm leading-7 text-black/60">لطفاً تا پایان ثبت، این صفحه را نبندید.</p>
+              </>
+            ) : (
+              <>
+                <span aria-hidden="true" className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-2xl font-black text-primary">✓</span>
+                <h3 id="contribution-status-title" className="mt-4 text-2xl font-black">پیشنهاد شما ثبت شد</h3>
+                <p id="contribution-status-description" className="mt-3 text-sm leading-7 text-black/65">
+                  کد پیگیری: <strong dir="ltr">{submissionReference}</strong>
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmissionStatus(null)}
+                  className="mt-6 min-h-12 w-full rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  بستن
+                </button>
+              </>
+            )}
+          </section>
+        </div>
+      )}
     </section>
   );
 }

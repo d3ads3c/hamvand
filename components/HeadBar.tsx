@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-export default function HeadBar() {
+export default function HeadBar({ shopEnabled }: { shopEnabled: boolean }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const navigation = [
@@ -13,7 +13,7 @@ export default function HeadBar() {
     { href: "/programs", label: "برنامه‌ها" },
     { href: "/campaigns", label: "کمپین‌ها" },
     { href: "/poyesh", label: "پویش" },
-    { href: "/shop", label: "فروشگاه" },
+    ...(shopEnabled ? [{ href: "/shop", label: "فروشگاه" }] : []),
     { href: "/archive", label: "آرشیو تصاویر" },
     { href: "/about", label: "درباره ما" },
     { href: "/contact", label: "تماس با ما" },
@@ -65,7 +65,7 @@ export default function HeadBar() {
           </ul>
         </nav>
         <div className="hidden shrink-0 items-center gap-2 xl:flex">
-          <Link href="/cart" className="rounded-full border border-black/10 px-4 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary/5">سبد خرید</Link>
+          {shopEnabled && <Link href="/cart" className="rounded-full border border-black/10 px-4 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary/5">سبد خرید</Link>}
           <Link href="/donate" className="rounded-full bg-primary px-5 py-3 text-sm text-white shadow-xl shadow-primary/50">شروع حمایت</Link>
         </div>
         <button type="button" aria-label={menuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={menuOpen} aria-controls="mobile-site-navigation" onClick={() => setMenuOpen((open) => !open)} className="flex size-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-primary transition-colors hover:bg-primary/5 xl:hidden">
@@ -83,7 +83,7 @@ export default function HeadBar() {
           })}
         </ul>
         <div className="mt-2 grid grid-cols-2 gap-2 border-t border-black/10 pt-3">
-          <Link href="/cart" className="rounded-xl border border-black/10 px-4 py-3 text-center text-sm font-bold text-primary">سبد خرید</Link>
+          {shopEnabled && <Link href="/cart" className="rounded-xl border border-black/10 px-4 py-3 text-center text-sm font-bold text-primary">سبد خرید</Link>}
           <Link href="/donate" className="rounded-xl bg-primary px-4 py-3 text-center text-sm font-bold text-white">شروع حمایت</Link>
         </div>
       </nav>}

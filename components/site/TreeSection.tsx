@@ -5,6 +5,7 @@ import {
   treeOptions,
   type TreeOptionId,
 } from "@/lib/shop";
+import { isShopEnabled } from "@/lib/features";
 import { getPublishedProduct } from "@/lib/server/site-data";
 
 const featuredTreeIds = ["jujube", "olive", "mango", "chakko"] as const;
@@ -32,6 +33,8 @@ const featuredTrees = featuredTreeIds.map((id) => {
   return { ...tree!, ...treeImages[id] };
 });
 export default async function TreeSection() {
+  if (!isShopEnabled()) return null;
+
   const treeProduct = await getPublishedProduct("plant-a-tree");
   if (!treeProduct) return null;
 

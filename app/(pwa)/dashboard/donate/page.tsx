@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import NonCashContributionForm from "@/components/pwa/NonCashContributionForm";
 import { formatToman } from "@/lib/campaigns";
+import { arePaymentsEnabled } from "@/lib/features";
 import type { DonationCampaign } from "@/lib/pwa-donation-workgroups";
 
 const donationAmounts = [100000, 250000, 500000, 1000000];
@@ -20,11 +21,52 @@ export default function PwaDonatePage() {
   const [showName, setShowName] = useState(false);
   const [donorName, setDonorName] = useState("");
   const [notice, setNotice] = useState("");
+  const [submittedDonationReference, setSubmittedDonationReference] = useState<string | null>(null);
   const [stage, setStage] = useState<DonationStage>("select");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const idempotencyRef = useRef<{ fingerprint: string; key: string } | null>(null);
+  const successDialogRef = useRef<HTMLElement>(null);
+  const successCloseButtonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
+    if (!submittedDonationReference) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.body.style.overflow = "hidden";
+    successCloseButtonRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSubmittedDonationReference(null);
+        return;
+      }
+      if (event.key !== "Tab" || !successDialogRef.current) return;
+
+      const focusable = successDialogRef.current.querySelectorAll<HTMLElement>("button:not([disabled])");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, [submittedDonationReference]);
+
+  useEffect(() => {
+    if (!arePaymentsEnabled()) return;
+
     let active = true;
     fetch("/api/v1/public/activities", { cache: "no-store" })
       .then(async (response) => {
@@ -47,6 +89,20 @@ export default function PwaDonatePage() {
       active = false;
     };
   }, []);
+
+  if (!arePaymentsEnabled()) {
+    return (
+      <main className="min-h-dvh bg-background px-4 pb-40 pt-6 sm:px-8 sm:pt-10">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="text-3xl font-black sm:text-4xl">حمایت از یک کمپین</h1>
+          <p role="status" className="mt-7 rounded-2xl bg-white p-6 text-sm leading-7 text-black/60">
+            ثبت حمایت مالی و پرداخت در حال حاضر غیرفعال است.
+          </p>
+          <NonCashContributionForm />
+        </div>
+      </main>
+    );
+  }
 
   if (activities.length === 0) {
     return (
@@ -132,7 +188,8 @@ export default function PwaDonatePage() {
       const donationReference = result.data?.donationId;
       if (!donationReference) throw new Error("پاسخ ثبت حمایت معتبر نیست.");
       idempotencyRef.current = null;
-      setNotice(`درخواست ${donationReference.slice(0, 8)} ذخیره شد؛ پرداخت هنوز انجام نشده و مبلغی برداشت نشده است.`);
+      setStage("select");
+      setSubmittedDonationReference(donationReference);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "ثبت حمایت انجام نشد.");
     } finally {
@@ -256,6 +313,39 @@ export default function PwaDonatePage() {
         </form>
         <NonCashContributionForm />
       </div>
+      {submittedDonationReference && (
+        <div
+          className="fixed inset-0 z-100 flex items-center justify-center bg-black/65 p-3 backdrop-blur-sm sm:p-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSubmittedDonationReference(null);
+          }}
+        >
+          <section
+            ref={successDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="donation-success-title"
+            aria-describedby="donation-success-description"
+            className="w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl sm:p-8"
+          >
+            <span aria-hidden="true" className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-2xl font-black text-primary">✓</span>
+            <h2 id="donation-success-title" className="mt-4 text-2xl font-black">درخواست حمایت ثبت شد</h2>
+            <p id="donation-success-description" className="mt-3 text-sm leading-7 text-black/65">
+              کد پیگیری: <strong dir="ltr">{submittedDonationReference.slice(0, 8)}</strong>
+              <br />
+              پرداخت انجام نشده و مبلغی برداشت نشده است.
+            </p>
+            <button
+              ref={successCloseButtonRef}
+              type="button"
+              onClick={() => setSubmittedDonationReference(null)}
+              className="mt-6 min-h-12 w-full rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              بستن
+            </button>
+          </section>
+        </div>
+      )}
     </main>
   );
 }

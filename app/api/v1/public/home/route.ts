@@ -5,6 +5,7 @@ import {
   getPublishedCampaigns,
   getPublishedProducts,
 } from "@/lib/server/site-data";
+import { isShopEnabled } from "@/lib/features";
 
 export const runtime = "nodejs";
 
@@ -14,7 +15,7 @@ export async function GET() {
       getHomeSlides(),
       getImpactStats(),
       getPublishedCampaigns(),
-      getPublishedProducts(),
+      isShopEnabled() ? getPublishedProducts() : Promise.resolve([]),
     ]);
     return Response.json({ data: { slides, impactStats, campaigns, products } });
   } catch (error) {

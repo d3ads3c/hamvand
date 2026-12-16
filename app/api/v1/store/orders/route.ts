@@ -1,5 +1,6 @@
 import { ApiError, jsonError, readJsonObject } from "@/lib/server/api";
 import { getCurrentCustomer, normalizeIranianPhone } from "@/lib/server/customer-auth";
+import { arePaymentsEnabled, isShopEnabled } from "@/lib/features";
 import { recordStoreOrder, type StoreOrderItemInput } from "@/lib/server/finance";
 
 export const runtime = "nodejs";
@@ -67,6 +68,13 @@ function parseItems(value: unknown): StoreOrderItemInput[] {
 
 export async function POST(request: Request) {
   try {
+    if (!isShopEnabled()) {
+      throw new ApiError(503, "SHOP_DISABLED", "فروشگاه در حال حاضر غیرفعال است.");
+    }
+    if (!arePaymentsEnabled()) {
+      throw new ApiError(503, "PAYMENTS_DISABLED", "ثبت سفارش تا زمان فعال شدن پرداخت غیرفعال است.");
+    }
+
     const body = await readJsonObject(request);
     if (Object.keys(body).some((key) => !["customerName", "customerEmail", "customerPhone", "items"].includes(key))) {
       throw new ApiError(400, "UNKNOWN_FIELD", "درخواست شامل فیلد پشتیبانی‌نشده است.");
