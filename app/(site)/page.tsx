@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AboutSummary from "@/components/site/AboutSummary";
 import BannerSection from "@/components/site/BannerSection";
 import CampainsSection from "@/components/site/CampainsSection";
 import HeroSlider from "@/components/site/HeroSlider";
@@ -30,6 +31,7 @@ export default async function Home() {
       <HeroSlider slides={slides} />
       <StatGrid stats={impactStats} />
       <CampainsSection />
+      <AboutSummary />
       <BannerSection />
       <MissionSection />
       <TreeSection />
