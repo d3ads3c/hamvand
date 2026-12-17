@@ -48,7 +48,7 @@ export default async function CampaignDetailPage({ params }: CampaignPageProps) 
         <div className="relative z-10 max-w-3xl text-white">
           <p className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-primary">{campaign.status}</p>
           <h1 className="mt-5 text-4xl font-black leading-tight sm:text-5xl">{campaign.title}</h1>
-          <p className="mt-4 max-w-2xl leading-8 text-white/90">{campaign.description}</p>
+          <p className="mt-4 max-w-2xl leading-8 text-white/90 line-clamp-3">{campaign.description}</p>
           <Link href={`/donate?campaign=${campaign.slug}`} className="mt-6 inline-flex rounded-full bg-primary px-7 py-3 font-bold text-white shadow-lg shadow-black/20">حمایت از کمپین</Link>
         </div>
       </section>
