@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
         hostname: "hamvand.net",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "storage.hamvand.net",
+        pathname: "/**",
+      },
     ],
   },
   allowedDevOrigins: ["10.173.245.202"],
