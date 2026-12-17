@@ -99,6 +99,15 @@ function safeMediaUrl(value: string) {
   return fallbackImage;
 }
 
+function isVideoMediaUrl(value: string) {
+  try {
+    const pathname = new URL(value, "https://hamvand.net").pathname;
+    return /\.(mp4|m4v|mov|webm|ogv)$/i.test(pathname);
+  } catch {
+    return false;
+  }
+}
+
 function safeInternalPath(value: string) {
   return value.startsWith("/") && !value.startsWith("//") && !value.includes("\\")
     ? value
@@ -325,6 +334,7 @@ export async function getPublishedGallery() {
     title: row.title,
     description: row.description ?? "",
     image: safeMediaUrl(row.link),
+    mediaType: isVideoMediaUrl(row.link) ? "video" : "image",
     alt: row.title,
   }));
 }

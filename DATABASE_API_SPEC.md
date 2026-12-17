@@ -17,7 +17,7 @@ The current project is a Next.js 16 App Router frontend. There is no API route o
 | `/poyesh`, `/poyesh/[slug]` | Ongoing initiatives, category, descriptions, updates, donors and reviews; no fixed goal required |
 | `/donate` and `/dashboard/donate` | General or campaign donations, preset/custom amount, anonymous display and one-time/recurring intent; currently no real payment gateway |
 | `/shop`, `/shop/[slug]`, `/cart`, `/checkout`, `/checkout/success` | Products, tree type/banner template options, carts, orders, line-item snapshots and scheduled banner delivery; currently browser-only demo |
-| `/archive` | Image gallery entries, alt text, category, title and description |
+| `/archive` | Image and video gallery entries, alt text, category, title and description |
 | `/contact` | Contact form submissions; currently opens an email draft rather than saving a message |
 | `/login`, `/login/otp` | Phone OTP authentication; currently the test code is `00000` and login is browser-only |
 | `/dashboard` | Member summary, contributions, campaigns, subscription status and recent blog posts |
