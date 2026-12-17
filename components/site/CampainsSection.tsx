@@ -57,7 +57,7 @@ export default async function CampainsSection() {
               <h3 className="mt-4 text-xl font-black leading-8">
                 {campaign.title}
               </h3>
-              <p className="mt-3 flex-1 text-sm leading-7 text-black/65">
+              <p className="mt-3 line-clamp-3 flex-1 text-sm leading-7 text-black/65">
                 {campaign.description}
               </p>
               <Link

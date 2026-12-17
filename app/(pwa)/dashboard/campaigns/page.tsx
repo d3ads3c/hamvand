@@ -33,7 +33,7 @@ export default async function PwaCampaignsPage() {
                 </div>
                 <div className="p-5 sm:p-6">
                   <h2 className="text-xl font-black">{campaign.title}</h2>
-                  <p className="mt-3 line-clamp-2 text-sm leading-7 text-black/65">{campaign.description}</p>
+                  <p className="mt-3 line-clamp-3 text-sm leading-7 text-black/65">{campaign.description}</p>
                   {campaign.targetAmount > 0 ? (
                     <>
                       <div className="mt-5 flex justify-between text-xs"><span>پیشرفت</span><span>{progress}٪</span></div>

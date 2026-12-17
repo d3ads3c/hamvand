@@ -29,7 +29,7 @@ export default async function CampaignsPage() {
             <div className="flex flex-col items-start justify-center p-7 sm:p-10">
               <p className="rounded-full bg-primary/10 px-4 py-2 text-sm font-bold text-primary">{campaign.status}</p>
               <h2 className="mt-5 text-3xl font-black">{campaign.title}</h2>
-              <p className="mt-4 leading-8 text-black/70">{campaign.description}</p>
+              <p className="mt-4 line-clamp-3 leading-8 text-black/70">{campaign.description}</p>
               {campaign.targetAmount > 0 ? (
                 <div className="mt-6 w-full max-w-md">
                   <div className="flex justify-between text-xs"><span>پیشرفت</span><span>{progress}٪</span></div>

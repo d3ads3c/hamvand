@@ -234,7 +234,7 @@ export default function PwaDonatePage() {
                   <div className="flex items-start justify-between gap-3">
                     <div><p className="text-xs font-bold text-primary">{selectedCampaign.kind === "poyesh" ? "پویش" : "کمپین"} {formatToman(campaignIndex + 1)} از {formatToman(activities.length)}</p><h3 className="mt-1 text-xl font-black">{selectedCampaign.title}</h3></div>
                   </div>
-                  <p className="mt-3 line-clamp-2 text-sm leading-7 text-black/65">{selectedCampaign.description}</p>
+                  <p className="mt-3 line-clamp-3 text-sm leading-7 text-black/65">{selectedCampaign.description}</p>
                   {selectedCampaign.targetAmount > 0 && <div className="mt-5 flex justify-between gap-3 text-xs"><span>پیشرفت: {progress}٪</span><span>{formatToman(selectedCampaign.raisedAmount)} از {formatToman(selectedCampaign.targetAmount)} تومان</span></div>}
                 </div>
               </article>

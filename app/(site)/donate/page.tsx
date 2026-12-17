@@ -38,7 +38,7 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
             <section className="mt-6 rounded-3xl bg-white p-6 sm:p-8">
               <p className="text-sm font-bold text-primary">{selectedCampaign.status}</p>
               <h2 className="mt-2 text-2xl font-black">{selectedCampaign.title}</h2>
-              <p className="mt-3 leading-7 text-black/70">{selectedCampaign.description}</p>
+              <p className="mt-3 line-clamp-3 leading-7 text-black/70">{selectedCampaign.description}</p>
               {selectedCampaign.targetAmount > 0 ? (
                 <>
                   <div className="mt-5 flex justify-between text-sm"><span>پیشرفت</span><strong>{selectedProgress}٪</strong></div>
@@ -71,7 +71,7 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
           <Link href="/campaigns" className="text-sm font-bold text-primary">دیدن همه کمپین‌ها</Link>
         </div>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {campaigns.map((item) => <article key={item.slug} className="flex flex-col justify-between rounded-2xl bg-white p-6"><div><h3 className="text-xl font-bold">{item.title}</h3><p className="mt-3 text-sm leading-7 text-black/65">{item.description}</p></div><Link href={`/donate?campaign=${item.slug}`} className="mt-5 w-fit rounded-full bg-primary/10 px-5 py-3 text-sm font-bold text-primary">انتخاب این کمپین</Link></article>)}
+          {campaigns.map((item) => <article key={item.slug} className="flex flex-col justify-between rounded-2xl bg-white p-6"><div><h3 className="text-xl font-bold">{item.title}</h3><p className="mt-3 line-clamp-3 text-sm leading-7 text-black/65">{item.description}</p></div><Link href={`/donate?campaign=${item.slug}`} className="mt-5 w-fit rounded-full bg-primary/10 px-5 py-3 text-sm font-bold text-primary">انتخاب این کمپین</Link></article>)}
         </div>
       </section>
       <section className="mt-12 rounded-3xl border border-primary/15 bg-primary/5 p-7 sm:p-9">

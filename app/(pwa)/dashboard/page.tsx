@@ -61,7 +61,7 @@ export default async function DashboardPage() {
                 <div className="flex flex-1 flex-col p-5">
                   <p className="text-xs font-bold text-primary">{campaign.status}</p>
                   <h3 className="mt-2 text-lg font-black">{campaign.title}</h3>
-                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-black/65">{campaign.description}</p>
+                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-black/65">{campaign.description}</p>
                   <Link href={`/campaigns/${campaign.slug}`} className="mt-4 text-sm font-bold text-primary">جزئیات کمپین</Link>
                 </div>
               </article>
